@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing. Free on desktop and mobile." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#faf8ef" />
+    <link rel="canonical" href="https://unrestricted2048.xyz/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://unrestricted2048.xyz/" />
+    <meta property="og:title" content="Free 2048 Puzzle and Pet Care Game" />
+    <meta property="og:description" content="Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free 2048 Puzzle and Pet Care Game" />
+    <meta name="twitter:description" content="Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing." />
+    <title>Free 2048 Puzzle and Pet Care Game</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "2048 Pet Care Game",
+        "url": "https://unrestricted2048.xyz/",
+        "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game">
+      <header class="top-bar">
+        <h1>2048</h1>
+        <div class="scores">
+          <div class="score-box">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-box">
+            <span>Best</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <p>Join the numbers and get to the <strong>2048 tile!</strong></p>
+        <button id="new-game" type="button">New Game</button>
+      </div>
+
+      <div class="game-layout">
+        <section class="board-column" aria-label="2048 puzzle">
+          <div class="board" id="board" aria-label="2048 game board"></div>
+          <p class="hint">Use arrow keys or swipe to move</p>
+
+          <div class="overlay" id="overlay" hidden>
+            <div>
+              <h2 id="overlay-title">Game Over</h2>
+              <button id="try-again" type="button">Try Again</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="pet-panel" aria-labelledby="pet-name">
+          <h2 id="pet-name">Your Pet</h2>
+          <div class="pet-avatar" id="pet-avatar" role="img" aria-label="Baby pet">🐣</div>
+          <p class="pet-stage" id="pet-stage">Baby</p>
+          <p class="pet-xp"><span id="pet-points">0</span> lifetime points</p>
+          <div class="growth">
+            <div class="growth-track" role="progressbar" id="growth-progress" aria-label="Growth progress">
+              <div class="growth-fill" id="growth-fill"></div>
+            </div>
+            <p id="growth-message">Earn points to help your pet grow!</p>
+          </div>
+
+          <div class="pet-needs" aria-label="Pet care">
+            <div class="need">
+              <label for="hunger-meter">Fullness</label>
+              <progress id="hunger-meter" max="100" value="70"></progress>
+            </div>
+            <div class="need">
+              <label for="clean-meter">Cleanliness</label>
+              <progress id="clean-meter" max="100" value="80"></progress>
+            </div>
+            <div class="need">
+              <label for="happy-meter">Happiness</label>
+              <progress id="happy-meter" max="100" value="70"></progress>
+            </div>
+          </div>
+
+          <div class="pet-actions">
+            <button id="feed-pet" type="button">🍎 Feed</button>
+            <button id="bathe-pet" type="button">🫧 Bathe</button>
+            <button id="play-pet" type="button">🎾 Play</button>
+          </div>
+          <p class="pet-message" id="pet-message" aria-live="polite">Your pet is happy to meet you!</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
