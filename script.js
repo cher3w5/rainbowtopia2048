@@ -8,7 +8,7 @@ const petStages = [
   { name: "Grown", emoji: "🐤", points: 2000 },
   { name: "Best Friend", emoji: "🐦", points: 6000 },
 ];
-let pet = JSON.parse(localStorage.getItem("2048-pet")) || {
+let pet = JSON.parse(localStorage.getItem("2048-pet")) ||ff {
   points: 0,
   fullness: 70,
   cleanliness: 80,
@@ -70,7 +70,7 @@ function loadGame() {
 
   startGame();
 }
-function Pet() {
+function renderPet() {
   const stageIndex = petStages.reduce((current, stage, index) => (
     pet.points >= stage.points ? index : current
   ), 0);
@@ -105,7 +105,7 @@ function care(message, changes) {
   });
   petMessage.textContent = message;
   savePet();
-  Pet();
+renderPet();
 }
 
 function createEmptyGrid() {
@@ -252,7 +252,7 @@ document.querySelector("#bathe-pet").addEventListener("click", () => {
   care("So fresh and clean!", { cleanliness: 40 });
 });
 document.querySelector("#play-pet").addEventListener("click", () => {
-  care("Your pet had a great time playing!", { happiness: 35 });
+  ("Your pet had a great time playing!", { happiness: 35 });
 });
 
 window.addEventListener("keydown", (event) => {
