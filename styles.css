@@ -254,6 +254,251 @@ button:hover {
 
   .pet-panel {
     width: var(--board-size);
+
+    /* RAINBOWTOPIA 2048 - 3D RAINBOW THEME */
+
+:root {
+  --board: #5132a0;
+  --text: #ffffff;
+  --gap: 10px;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%,
+      #ff70d9 0%, transparent 30%),
+    radial-gradient(circle at 85% 20%,
+      #46dfff 0%, transparent 30%),
+    radial-gradient(circle at 50% 90%,
+      #a44dff 0%, transparent 40%),
+    linear-gradient(135deg,
+      #302080, #5936ba, #164cba);
+  background-attachment: fixed;
+  color: white;
+}
+
+.top-bar h1 {
+  color: white;
+  text-shadow:
+    0 3px 0 #7635bd,
+    0 6px 15px #241052,
+    0 0 20px #f9a8ff;
+}
+
+.board {
+  position: relative;
+  padding: 12px;
+  border: 3px solid #d5b5ff;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg, #7454c9, #352078
+  );
+  box-shadow:
+    0 8px 0 #29175c,
+    0 12px 25px rgba(20, 5, 65, 0.5),
+    0 0 25px rgba(190, 130, 255, 0.6);
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(24, 12, 65, 0.4);
+  color: white;
+  font-weight: 900;
+  text-shadow: 0 2px 3px rgba(0,0,0,0.35);
+  box-shadow: inset 0 3px 6px
+    rgba(20, 10, 60, 0.35);
+}
+
+.tile[data-value] {
+  background: linear-gradient(
+    155deg,
+    var(--light),
+    var(--tile-color) 48%,
+    var(--dark)
+  );
+  border: 2px solid rgba(255,255,255,0.65);
+  color: white;
+  box-shadow:
+    inset 0 4px 5px rgba(255,255,255,0.65),
+    inset 0 -6px 8px rgba(0,0,0,0.2),
+    0 5px 0 var(--dark),
+    0 7px 10px rgba(0,0,0,0.3);
+}
+
+/* Glossy glass-like shine */
+
+.tile[data-value]::before {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 6%;
+  width: 88%;
+  height: 30%;
+  border-radius: 10px 10px 50% 50%;
+  background: linear-gradient(
+    rgba(255,255,255,0.65),
+    rgba(255,255,255,0.05)
+  );
+  pointer-events: none;
+}
+
+/* Rainbow tile colors */
+
+.tile[data-value="2"] {
+  --light: #a4b8ff;
+  --tile-color: #506bff;
+  --dark: #2936bb;
+}
+
+.tile[data-value="4"] {
+  --light: #9affed;
+  --tile-color: #00c9b7;
+  --dark: #007e87;
+}
+
+.tile[data-value="8"] {
+  --light: #ffb4f1;
+  --tile-color: #f33cbf;
+  --dark: #a41188;
+}
+
+.tile[data-value="16"] {
+  --light: #ffd4a0;
+  --tile-color: #ff8133;
+  --dark: #c44212;
+}
+
+.tile[data-value="32"] {
+  --light: #e1b3ff;
+  --tile-color: #a23bff;
+  --dark: #6120ba;
+}
+
+.tile[data-value="64"] {
+  --light: #ffb4cc;
+  --tile-color: #ff3974;
+  --dark: #b51750;
+}
+
+.tile[data-value="128"] {
+  --light: #ffc5f4;
+  --tile-color: #ec3b99;
+  --dark: #a31970;
+}
+
+.tile[data-value="256"] {
+  --light: #fff4a6;
+  --tile-color: #ffbf22;
+  --dark: #d67b08;
+}
+
+.tile[data-value="512"] {
+  --light: #c2ff9b;
+  --tile-color: #54d62b;
+  --dark: #208b23;
+}
+
+.tile[data-value="1024"] {
+  --light: #f5aaff;
+  --tile-color: #d52eff;
+  --dark: #8416b8;
+}
+
+.tile[data-value="2048"] {
+  --light: #fff9b5;
+  --tile-color: #ffcb16;
+  --dark: #ed7900;
+  box-shadow:
+    inset 0 4px 8px white,
+    0 5px 0 #c46c00,
+    0 0 22px #ffdf4d !important;
+}
+
+/* 3D buttons */
+
+button {
+  border-radius: 12px;
+  background: linear-gradient(
+    #bb71ff, #7431d1
+  );
+  border: 1px solid #e2baff;
+  box-shadow: 0 4px 0 #49208c;
+  color: white;
+}
+
+button:hover {
+  background: linear-gradient(
+    #d395ff, #9146e8
+  );
+}
+
+/* Score boxes */
+
+.score-box {
+  border-radius: 14px;
+  background: linear-gradient(
+    #8d6be4, #51329e
+  );
+  border: 2px solid #c5a6ff;
+  box-shadow: 0 4px 0 #35206b;
+}
+
+/* Magical pet panel */
+
+.pet-panel {
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg, #7955c7, #46308d
+  );
+  border: 2px solid #d4b5ff;
+  color: white;
+  box-shadow:
+    0 6px 0 #302064,
+    0 0 20px rgba(200,150,255,0.4);
+}
+
+.growth-fill {
+  background: linear-gradient(
+    90deg, #ff48ba, #ffdd43,
+    #46e9a2, #46baff, #bd61ff
+  );
+}
+
+/* Game over screen */
+
+.overlay {
+  background: rgba(62, 30, 130, 0.85);
+  color: white;
+  border-radius: 22px;
+}
+
+/* Tile appearance animation */
+
+@keyframes tilePop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tile[data-value] {
+  animation: tilePop 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile[data-value] {
+    animation: none;
+  }
+}
     justify-self: center;
   }
 }
