@@ -31,6 +31,45 @@ function savePet() {
   localStorage.setItem("2048-pet", JSON.stringify(pet));
 }
 
+function saveGame() {
+  const gameData = {
+    grid: grid,
+    score: score
+  };
+
+  localStorage.setItem("2048-game", JSON.stringify(gameData));
+}
+
+function loadGame() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("2048-game"));
+
+    if (
+      saved &&
+      Array.isArray(saved.grid) &&
+      saved.grid.length === size &&
+      saved.grid.every(row =>
+        Array.isArray(row) &&
+        row.length === size &&
+        row.every(value => Number.isInteger(value) && value >= 0)
+      ) &&
+      Number.isFinite(saved.score) &&
+      saved.score >= 0
+    ) {
+      grid = saved.grid;
+      score = saved.score;
+      overlay.hidden = true;
+      render();
+
+      if (isGameOver()) showOverlay("Game Over");
+      return;
+    }
+  } catch (error) {
+    console.warn("Could not load saved game:", error);
+  }
+
+  startGame();
+}
 function renderPet() {
   const stageIndex = petStages.reduce((current, stage, index) => (
     pet.points >= stage.points ? index : current
@@ -163,7 +202,8 @@ function move(direction) {
       best = score;
       localStorage.setItem("2048-best", best);
     }
-    addRandomTile();
+      addRandomTile();
+    saveGame();
     render();
   }
 
@@ -198,6 +238,7 @@ function startGame() {
   overlay.hidden = true;
   addRandomTile();
   addRandomTile();
+  saveGame();
   render();
 }
 
@@ -244,4 +285,4 @@ board.addEventListener("touchend", (event) => {
   else move(dy > 0 ? "down" : "up");
 });
 
-startGame();
+loadGame();
