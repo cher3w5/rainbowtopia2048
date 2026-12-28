@@ -58,34 +58,7 @@
     <meta name="google-adsense-account" content="ca-pub-8529243829906018">
   </head>
   <body>
-    <body class="theme-dream"><div class="world-sparkles" aria-hidden="true"></div>
-<div class="app">
-<header class="hero">
-<img class="hero-mascot leopard float-a" src="images/leopard.png" alt="" aria-hidden="true">
-<div class="theme-mascots" aria-hidden="true">
-<div class="theme-mascot-set ocean-set"><span>🧜‍♀️</span><span>🐬</span></div>
-<div class="theme-mascot-set peach-set"><span>🍊</span><span>🍑</span></div>
-<div class="theme-mascot-set galaxy-set"><span>🌟</span><span>🪐</span></div>
-<div class="theme-mascot-set gold-set"><span>🎰</span><span>🪙</span></div>
-</div>
-<div class="hero-center"><div class="rainbow-arc" aria-hidden="true"></div><div class="crown" aria-hidden="true">♛</div><h1>UNRESTRICTED <span>2048</span></h1><p>✦ Slide • Merge • Glow • Hit the JACKPOT! ✦</p></div>
-<img class="hero-mascot unicorn float-b" src="images/unicorn.png" alt="" aria-hidden="true">
-</header>
-<div class="toolbar glass"><label>🎨 Theme <select id="theme"><option value="dream">Dreamscape</option><option value="ocean">Ocean Glow</option><option value="peach">Peach Paradise</option><option value="galaxy">Galaxy Rush</option><option value="gold">Jackpot Gold</option></select></label><button type="button" id="focus" aria-pressed="false">🌿 Focus Mode: OFF</button><button type="button" id="sound" aria-pressed="false">🔇 Sound: OFF</button><button type="button" id="music" aria-pressed="true">🎵 Music: ON</button></div>
-<div class="score-strip"><div class="score-card"><span>⭐ SCORE ⭐</span><strong id="score">0</strong></div><div class="score-card"><span>⭐ BEST ⭐</span><strong id="best">0</strong></div></div>
-<main class="play-layout">
-<aside class="side left"><section class="glass jackpot-card" id="jackpot-card"><div class="mini-heading">🎰 JACKPOT DROP</div><div class="chest" aria-hidden="true">🎁</div><p>First drop at 1,000 points; then every 500.</p><div class="progress-track"><div id="jackpot-progress" style="width: 0%;"></div></div><span id="jackpot-count">0 / 1000</span><p id="jackpot-notice" class="jackpot-notice" role="status" aria-live="polite" aria-atomic="true">Next Jackpot Drop at 1000 points.</p><p id="drop-result" aria-live="polite"></p><small>80% +32 tile • 19% multi-tile jackpot • 1% tornado reset • Applied automatically; no gambling</small></section><img src="images/dolphin.png" class="dolphin float-b" alt="Rainbow dolphin, Bubbles"></aside>
-<section class="game-col" aria-label="2048 game"><div class="board-frame" id="board-frame"><div id="game-board" role="grid" aria-label="Four by four 2048 board"><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" data-value="2" aria-label="2">2</div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" data-value="4" aria-label="4">4</div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div><div class="tile fx-dream" role="gridcell" aria-label="empty"></div></div><div class="tornado-effect" id="tornado-effect" aria-hidden="true"><span>🌪️</span><strong>JACKPOT TORNADO!</strong></div></div><div class="status" id="game-message" role="status" aria-live="polite">Use arrow keys or swipe to merge tiles!</div><small class="save-status" id="save-status" role="status" aria-live="polite">CrazyGames saves are unavailable; progress auto-saves in this browser only.</small><button id="restart-btn" type="button" class="new-game">⟳ New Game</button><div class="arrows" aria-label="On-screen movement controls"><button data-move="up" type="button" aria-label="Move up">▲</button><div><button data-move="left" type="button" aria-label="Move left">◀</button><button data-move="down" type="button" aria-label="Move down">▼</button><button data-move="right" type="button" aria-label="Move right">▶</button></div></div></section>
-<aside class="side right"><section class="glass pet-card"><h2><span id="pet-name">🐾 Mochi's</span><br>Little World 💜</h2><div class="pet-visual" id="pet-visual"><img src="images/mochi.png" alt="Mochi, a rainbow kitten" class="pet-art float-a" id="pet-character"><div class="pet-character-emoji" id="pet-character-emoji" aria-hidden="true"></div><span class="pet-condition" id="pet-condition" aria-hidden="true" hidden=""></span><span class="pet-dirt" aria-hidden="true"></span></div><div class="pet-message" id="pet-message" aria-live="polite">💜 New game! You got this!</div><div class="pet-stat"><label for="pet-happiness">💗 Happiness <span id="happiness-text">80%</span></label><progress id="pet-happiness" value="80" max="100"></progress></div><div class="pet-stat"><label for="pet-fullness">🍓 Fullness <span id="fullness-text">80%</span></label><progress id="pet-fullness" value="80" max="100"></progress></div><div class="pet-stat"><label for="pet-energy">⚡ Energy <span id="energy-text">90%</span></label><progress id="pet-energy" value="90" max="100"></progress></div><div class="pet-actions"><button id="feed" type="button">🍓 Feed</button><button id="play" type="button">🧸 Play</button><button id="sleep" type="button">💤 Sleep</button><button id="pet" type="button">💜 Pet</button></div></section></aside>
-</main>
-<section class="lower glass"><h2>🌈 How to play</h2><p>Use the arrow keys, on-screen buttons, or swipe to move the tiles. Match tiles with the same number to merge them and earn points. Keep merging to reach 2048!</p></section>
-<section class="ad-placeholder"><strong>Future advertising space</strong><p>No advertising is currently active. This section is only a layout placeholder.</p></section>
-<footer>Made with 💜 • Unrestricted 2048 • Free play, no betting or cash prizes<br><a href="about.html">About</a> · <a href="privacy.html">Privacy information</a><br><a class="developer-donate" href="https://ko-fi.com/cheron" target="_blank" rel="noopener noreferrer">💜 Donate to the Developer</a></footer>
-</div>
-<div id="celebration" class="celebration" aria-hidden="true"><div class="magic-sky"></div><img class="celebration-cloud" src="images/clouds.png" alt=""><img class="celebration-unicorn" src="images/unicorn.png" alt=""><img class="celebration-leopard" src="images/leopard.png" alt=""><div class="burst-copy"><div id="celebration-title">JACKPOT!</div><div id="celebration-subtitle">+256</div></div></div>
-
-
-</body>
+   
     <main class="game">
       <header class="top-bar">
         <h1>2048</h1>
