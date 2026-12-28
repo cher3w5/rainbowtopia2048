@@ -1,21 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0 encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://unrestricted2048.xyz/</loc>
   </url>
-
-  <url>
-    <loc>https://unrestricted2048.xyz/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://unrestricted2048.xyz/contact.html</loc>
-  </url>
-
-  <url>
-    <loc>https://unrestricted2048.xyz/privacy.html</loc>
-  </url>
-
 </urlset>
