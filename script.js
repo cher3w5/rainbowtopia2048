@@ -1,4 +1,3 @@
-
 const size = 4;
 let grid = [];
 let score = 0;
