@@ -252,10 +252,13 @@ button:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pet-panel {
+    .pet-panel {
     width: var(--board-size);
+    justify-self: center;
+  }
+}
 
-    /* RAINBOWTOPIA 2048 - 3D RAINBOW THEME */
+/* RAINBOWTOPIA 2048 - 3D RAINBOW THEME */
 
 :root {
   --board: #5132a0;
@@ -499,6 +502,4 @@ button:hover {
     animation: none;
   }
 }
-    justify-self: center;
-  }
-}
+
