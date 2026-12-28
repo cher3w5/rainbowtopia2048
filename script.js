@@ -59,8 +59,8 @@ function loadGame() {
       grid = saved.grid;
       score = saved.score;
       overlay.hidden = true;
-      ();
-
+      render();
+      
       if (isGameOver()) showOverlay("Game Over");
       return;
     }
