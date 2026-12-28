@@ -206,6 +206,7 @@ function move(direction) {
 saveGame();
 renderSliding(direction);
   }
+}
 
   if (isGameOver()) showOverlay("Game Over");
   else if (hasWon() && overlay.hidden) showOverlay("You Win!");
@@ -236,7 +237,7 @@ function startGame() {
   grid = createEmptyGrid();
   score = 0;
   overlay.hidden = true;
-  addRandomTile();
+  ();
   addRandomTile();
   saveGame();
   render();
