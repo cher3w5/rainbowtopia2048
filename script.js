@@ -59,7 +59,7 @@ function loadGame() {
       grid = saved.grid;
       score = saved.score;
       overlay.hidden = true;
-      render();
+      ();
 
       if (isGameOver()) showOverlay("Game Over");
       return;
@@ -70,7 +70,7 @@ function loadGame() {
 
   startGame();
 }
-function renderPet() {
+function Pet() {
   const stageIndex = petStages.reduce((current, stage, index) => (
     pet.points >= stage.points ? index : current
   ), 0);
@@ -105,7 +105,7 @@ function care(message, changes) {
   });
   petMessage.textContent = message;
   savePet();
-  renderPet();
+  Pet();
 }
 
 function createEmptyGrid() {
@@ -202,9 +202,9 @@ function move(direction) {
       best = score;
       localStorage.setItem("2048-best", best);
     }
-      addRandomTile();
-    saveGame();
-    render();
+     addRandomTile();
+saveGame();
+renderSliding(direction);
   }
 
   if (isGameOver()) showOverlay("Game Over");
@@ -284,5 +284,44 @@ board.addEventListener("touchend", (event) => {
   if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left");
   else move(dy > 0 ? "down" : "up");
 });
+function renderSliding(direction) {
+  const oldTiles = Array.from(
+    board.querySelectorAll(".tile[data-value]")
+  ).map(tile => ({
+    value: tile.dataset.value,
+    rect: tile.getBoundingClientRect(),
+    used: false
+  }));
 
+  render();
+
+  board.querySelectorAll(".tile[data-value]")
+    .forEach(tile => {
+      const match = oldTiles.find(old =>
+        !old.used && old.value === tile.dataset.value
+      );
+
+      if (!match) return;
+
+      match.used = true;
+
+      const rect = tile.getBoundingClientRect();
+      const dx = match.rect.left - rect.left;
+      const dy = match.rect.top - rect.top;
+
+      if (dx === 0 && dy === 0) return;
+
+      tile.animate([
+        {
+          transform: `translate(${dx}px, ${dy}px)`
+        },
+        {
+          transform: "translate(0, 0)"
+        }
+      ], {
+        duration: 140,
+        easing: "ease-out"
+      });
+    });
+}
 loadGame();
