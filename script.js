@@ -3,6 +3,74 @@ let grid = [];
 let score = 0;
 let best = Number(localStorage.getItem("2048-best")) || 0;
 
+// 🐾 PET FEEDING BONUS TILE SYSTEM
+
+let petFeedingRewards = 0;
+
+function rewardPetFeeding() {
+    const bonusTiles = [2, 4, 8, 16, 32];
+
+    const randomBonus =
+        bonusTiles[Math.floor(Math.random() * bonusTiles.length)];
+
+    // Find empty spaces on the game board
+    const emptyCells = [];
+
+    for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 4; col++) {
+            if (grid[row][col] === 0) {
+                emptyCells.push({ row, col });
+            }
+        }
+    }
+
+    if (emptyCells.length === 0) {
+        showPetRewardMessage("Board full! No bonus tile available.");
+        return;
+    }
+
+    // Choose a random empty space
+    const randomCell =
+        emptyCells[Math.floor(Math.random() * emptyCells.length)];
+
+    // Add bonus tile
+    grid[randomCell.row][randomCell.col] = randomBonus;
+
+    petFeedingRewards++;
+
+    // Update game board
+    if (typeof updateGrid === "function") {
+        updateGrid();
+    } else if (typeof renderBoard === "function") {
+        renderBoard();
+    }
+
+    showPetRewardMessage(
+        `🐾 Pet Fed! You earned a ${randomBonus} bonus tile! 🌈`
+    );
+}
+
+// 🌈 REWARD MESSAGE
+
+function showPetRewardMessage(message) {
+    let rewardBox = document.getElementById("pet-reward-message");
+
+    if (!rewardBox) {
+        rewardBox = document.createElement("div");
+        rewardBox.id = "pet-reward-message";
+        document.body.appendChild(rewardBox);
+    }
+
+    rewardBox.textContent = message;
+
+    rewardBox.classList.add("show");
+
+    clearTimeout(showPetRewardMessage.timer);
+
+    showPetRewardMessage.timer = setTimeout(() => {
+        rewardBox.classList.remove("show");
+    }, 2500);
+}
 const petStages = [
   { name: "Baby", emoji: "🐣", points: 0 },
   { name: "Young", emoji: "🐥", points: 500 },
