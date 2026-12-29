@@ -33,7 +33,7 @@ const bestElement = document.querySelector("#best");
 const overlay = document.querySelector("#overlay");
 const overlayTitle = document.querySelector("#overlay-title");
 const petAvatar = document.querySelector("#pet-avatar");
-const petStage = document.querySelector("#pet-stage");
+
 const petPoints = document.querySelector("#pet-points");
 const growthFill = document.querySelector("#growth-fill");
 const growthMessage = document.querySelector("#growth-message");
