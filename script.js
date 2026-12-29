@@ -457,3 +457,16 @@ setInterval(saveGame, 5000);
 // LOAD SAVED GAME
 loadGame();
 
+// BACKUP AUTOSAVE
+window.addEventListener("pagehide", saveGame);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    saveGame();
+  }
+});
+
+setInterval(saveGame, 5000);
+
+// LOAD SAVED GAME
+loadGame();
