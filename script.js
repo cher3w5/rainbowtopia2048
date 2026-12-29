@@ -588,3 +588,43 @@ if (mobileBoard) {
 // LOAD SAVED GAME
 loadGame();
 
+// 🌈 PET HAT REWARD SYSTEM
+
+let hatPoints = 0;
+let petAgeStage = "Baby";
+let currentHat = "None";
+
+const petHats = [
+    { age: "Baby", points: 5, hat: "🎀 Baby Bow" },
+    { age: "Child", points: 15, hat: "🧢 Rainbow Cap" },
+    { age: "Teen", points: 30, hat: "👑 Sparkle Crown" },
+    { age: "Adult", points: 50, hat: "🎩 Magic Top Hat" }
+];
+
+function earnHatPoints(amount) {
+    hatPoints += amount;
+
+    const ageIndex = Math.min(
+        Math.floor(hatPoints / 15),
+        3
+    );
+
+    petAgeStage = ["Baby", "Child", "Teen", "Adult"][ageIndex];
+
+    petHats.forEach(item => {
+        if (
+            item.age === petAgeStage &&
+            hatPoints >= item.points
+        ) {
+            currentHat = item.hat;
+        }
+    });
+
+    updateHatDisplay();
+}
+
+function updateHatDisplay() {
+    document.getElementById("hat-points").textContent = hatPoints;
+    document.getElementById("pet-age").textContent = petAgeStage;
+    document.getElementById("current-hat").textContent = currentHat;
+}
