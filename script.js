@@ -447,8 +447,13 @@ document.querySelector("#play-pet")
     care("Your pet had a great time playing!", {
       happiness: 35
     });
-  });
 
+    // 🎩 Earn 3 hat points for playing
+    earnHatPoints(3);
+
+    // 🌈 Make your pet perform a random trick!
+    crazyPetTrick();
+  });
 // KEYBOARD CONTROLS
 window.addEventListener("keydown", event => {
   const directions = {
