@@ -28,7 +28,7 @@ function updatePetRewardCounter() {
 function feedPet() {
     // Your existing pet feeding code stays here.
 
-    rewardPetFeeding();
+    reward();
 }
     const bonusTiles = [2, 4, 8, 16, 32];
 
@@ -59,7 +59,7 @@ function feedPet() {
     grid[randomCell.row][randomCell.col] = randomBonus;
 
     petFeedingRewards++;
-
+    updatePetRewardCounter();
     // Update game board
     if (typeof updateGrid === "function") {
         updateGrid();
