@@ -628,3 +628,27 @@ function updateHatDisplay() {
     document.getElementById("pet-age").textContent = petAgeStage;
     document.getElementById("current-hat").textContent = currentHat;
 }
+function crazyPetTrick() {
+    const pet = document.querySelector(".pet-character");
+
+    if (!pet) return;
+
+    const tricks = [
+        "pet-spin",
+        "pet-flip",
+        "pet-bounce",
+        "pet-wiggle"
+    ];
+
+    const trick = tricks[Math.floor(Math.random() * tricks.length)];
+
+    pet.classList.remove(...tricks);
+
+    void pet.offsetWidth;
+
+    pet.classList.add(trick);
+
+    pet.addEventListener("animationend", () => {
+        pet.classList.remove(trick);
+    }, { once: true });
+}
