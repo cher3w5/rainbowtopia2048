@@ -7,6 +7,24 @@ let best = Number(localStorage.getItem("2048-best")) || 0;
 
 let petFeedingRewards = 0;
 
+// UPDATE PET REWARD COUNTER
+
+function updatePetRewardCounter() {
+    const counter = document.getElementById("pet-reward-count");
+    const rewardBox = document.querySelector(".pet-reward-counter");
+
+    if (!counter) return;
+
+    counter.textContent = petFeedingRewards;
+
+    if (rewardBox) {
+        rewardBox.classList.remove("reward-pop");
+
+        void rewardBox.offsetWidth;
+
+        rewardBox.classList.add("reward-pop");
+    }
+}
 function feedPet() {
     // Your existing pet feeding code stays here.
 
