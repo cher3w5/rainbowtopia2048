@@ -453,7 +453,48 @@ document.addEventListener("visibilitychange", () => {
 });
 
 setInterval(saveGame, 5000);
+// MOBILE SWIPE SUPPORT
 
+let touchStartX = 0;
+let touchStartY = 0;
+
+const mobileBoard = document.querySelector(
+  "#game-board, .game-board, .grid-container"
+);
+
+if (mobileBoard) {
+  mobileBoard.style.touchAction = "none";
+
+  mobileBoard.addEventListener("touchstart", function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  mobileBoard.addEventListener("touchend", function(e) {
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    if (Math.max(Math.abs(diffX), Math.abs(diffY)) < 30) {
+      return;
+    }
+
+    let direction;
+
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      direction = diffX > 0 ? "right" : "left";
+    } else {
+      direction = diffY > 0 ? "down" : "up";
+    }
+
+    // Connect to your existing movement function
+    if (typeof move === "function") {
+      move(direction);
+    }
+  }, { passive: true });
+}
 // LOAD SAVED GAME
 loadGame();
 
