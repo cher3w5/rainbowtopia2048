@@ -443,30 +443,29 @@ function renderSliding(direction) {
     });
 }
 
-// BACKUP AUTOSAVE
-window.addEventListener("pagehide", saveGame);
+// 🌈 UNRESTRICTED 2048 - AUTOMATIC LOCAL SAVE
 
+// Restore saved progress when the game starts
+const gameRestored = loadGame();
+
+// Save progress automatically every 5 seconds
+setInterval(() => {
+  saveGame();
+}, 5000);
+
+// Save when player switches tabs
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
     saveGame();
   }
 });
 
-setInterval(saveGame, 5000);
-
-// LOAD SAVED GAME
-loadGame();
-
-// BACKUP AUTOSAVE
-window.addEventListener("pagehide", saveGame);
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") {
-    saveGame();
-  }
+// Save when player closes or leaves the page
+window.addEventListener("pagehide", () => {
+  saveGame();
 });
 
-setInterval(saveGame, 5000);
-
-// LOAD SAVED GAME
-loadGame();
+// Save after a game session is restored
+if (gameRestored) {
+  console.log("💾 UNRESTRICTED 2048: Saved game restored!");
+}
