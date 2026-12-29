@@ -597,3 +597,52 @@ html, body {
     opacity: 1;
     transform: translateX(-50%) scale(1);
 }
+/* PET ACCESSORY DISPLAY */
+
+.pet-accessories {
+    background: linear-gradient(135deg, #ff69b4, #a855f7, #38bdf8);
+    color: white;
+    border-radius: 18px;
+    padding: 15px;
+    margin: 15px auto;
+    text-align: center;
+    max-width: 300px;
+    font-weight: bold;
+}
+
+/* PET TRICKS */
+
+.pet-spin {
+    animation: petSpin 1s ease-in-out;
+}
+
+.pet-flip {
+    animation: petFlip 1s ease-in-out;
+}
+
+.pet-bounce {
+    animation: petBounce 0.8s ease-in-out;
+}
+
+.pet-wiggle {
+    animation: petWiggle 0.8s ease-in-out;
+}
+
+@keyframes petSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes petFlip {
+    50% { transform: rotateY(180deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+@keyframes petBounce {
+    50% { transform: translateY(-45px) scale(1.15); }
+}
+
+@keyframes petWiggle {
+    25% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+    75% { transform: rotate(-15deg); }
+}
