@@ -33,7 +33,7 @@ const bestElement = document.querySelector("#best");
 const overlay = document.querySelector("#overlay");
 const overlayTitle = document.querySelector("#overlay-title");
 const petAvatar = document.querySelector("#pet-avatar");
-
+const petStage = document.querySelector("#pet-stage");
 const petPoints = document.querySelector("#pet-points");
 const growthFill = document.querySelector("#growth-fill");
 const growthMessage = document.querySelector("#growth-message");
@@ -91,14 +91,19 @@ function loadGame() {
       overlay.hidden = true;
       render();
 
-      if (isGameOver()) showOverlay("Game Over");
-      return;
+    if (isGameOver()) {
+  showOverlay("Game Over");
+}
+
+return true;
     }
   } catch (error) {
     console.warn("Could not load saved game:", error);
   }
 
   startGame();
+return false;
+
 }
 
 // PET DISPLAY
@@ -442,7 +447,11 @@ function renderSliding(direction) {
       });
     });
 }
-
+// MANUAL SAVE BUTTON
+document.querySelector("#save-game")?.addEventListener("click", () => {
+  saveGame();
+  alert("💾 Game saved!");
+});
 // 🌈 UNRESTRICTED 2048 - AUTOMATIC LOCAL SAVE
 
 // Restore saved progress when the game starts
