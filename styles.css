@@ -557,3 +557,43 @@ html, body {
   }
 
 }
+
+/* 🌈 PET REWARD CELEBRATION */
+
+#pet-reward-message {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+
+    background: linear-gradient(
+        135deg,
+        #ff4ecd,
+        #a855f7,
+        #38bdf8,
+        #22c55e
+    );
+
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+
+    padding: 18px 25px;
+    border-radius: 20px;
+
+    box-shadow: 0 0 25px rgba(255, 0, 200, 0.6);
+
+    opacity: 0;
+    transition: 0.3s ease;
+
+    pointer-events: none;
+    z-index: 9999;
+
+    width: min(90%, 350px);
+}
+
+#pet-reward-message.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
