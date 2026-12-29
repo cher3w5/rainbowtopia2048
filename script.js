@@ -25,53 +25,56 @@ function updatePetRewardCounter() {
         rewardBox.classList.add("reward-pop");
     }
 }
-function feedPet() {
-    // Your existing pet feeding code stays here.
 
-    reward();
-}
+    
+// 🐾 PET FEEDING BONUS TILE REWARD SYSTEM
+
+function rewardPetFeeding() {
     const bonusTiles = [2, 4, 8, 16, 32];
-
-    const randomBonus =
-        bonusTiles[Math.floor(Math.random() * bonusTiles.length)];
 
     // Find empty spaces on the game board
     const emptyCells = [];
 
-    for (let row = 0; row < 4; row++) {
-        for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
             if (grid[row][col] === 0) {
                 emptyCells.push({ row, col });
             }
         }
     }
 
+    // Check if the board is full
     if (emptyCells.length === 0) {
-        showPetMessage("Board full! No bonus tile available.");
+        showPetRewardMessage(
+            "Board full! No bonus tile available."
+        );
         return;
     }
+
+    // Choose a random bonus tile
+    const randomBonus =
+        bonusTiles[Math.floor(Math.random() * bonusTiles.length)];
 
     // Choose a random empty space
     const randomCell =
         emptyCells[Math.floor(Math.random() * emptyCells.length)];
 
-    // Add bonus tile
+    // Add bonus tile to board
     grid[randomCell.row][randomCell.col] = randomBonus;
 
+    // Increase pet reward counter
     petFeedingRewards++;
     updatePetRewardCounter();
-    // Update game board
-    if (typeof updateGrid === "function") {
-        updateGrid();
-    } else if (typeof renderBoard === "function") {
-        renderBoard();
-    }
 
+    // Save and update game board
+    saveGame();
+    render();
+
+    // Show rainbow celebration
     showPetRewardMessage(
         `🐾 Pet Fed! You earned a ${randomBonus} bonus tile! 🌈`
     );
 }
-
 // 🌈 REWARD MESSAGE
 
 function showPetRewardMessage(message) {
@@ -433,6 +436,8 @@ document.querySelector("#feed-pet")
     care("Yum! Your pet enjoyed a tasty snack.", {
       fullness: 35
     });
+
+    rewardPetFeeding();
   });
 
 document.querySelector("#bathe-pet")
