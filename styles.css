@@ -646,3 +646,40 @@ html, body {
     50% { transform: rotate(20deg); }
     75% { transform: rotate(-15deg); }
 }
+/* PET BUTTON LAYOUT FIX */
+
+.pet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.pet-actions button {
+    flex: 0 1 auto;
+    min-width: 95px;
+    padding: 12px 15px;
+}
+
+.pet-reward-counter,
+.pet-accessories {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto;
+}
+
+@media (max-width: 600px) {
+    .pet-actions {
+        gap: 8px;
+    }
+
+    .pet-actions button {
+        min-width: 85px;
+        font-size: 14px;
+        padding: 10px;
+    }
+}
