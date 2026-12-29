@@ -1,285 +1,173 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7026cc">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7026cc">
 
-  <title>UNRESTRICTED 2048 by Cher. Studios</title>
+<title>UNRESTRICTED 2048 by Cher. Studios</title>
 
-  <!-- Google Search SEO -->
-  <meta name="description"
-    content="Play UNRESTRICTED 2048 free online! Slide and combine numbered tiles, care for your virtual pet, earn bonus rewards, and unlock collectible hats.">
+<meta name="description" content="Play UNRESTRICTED 2048 free online! Merge colorful tiles, grow your virtual pet, earn bonus tiles, and unlock collectible hats.">
+<meta name="keywords" content="2048, unrestricted 2048, free 2048 game, rainbow puzzle, virtual pet">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://unrestricted2048.xyz/">
 
-  <meta name="keywords"
-    content="2048, play 2048, 2048 game online, free 2048 puzzle, unrestricted 2048">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNRESTRICTED 2048">
+<meta property="og:title" content="UNRESTRICTED 2048 by Cher. Studios">
+<meta property="og:description" content="Merge tiles, earn rewards, and care for your virtual pet.">
+<meta property="og:url" content="https://unrestricted2048.xyz/">
 
-  <meta name="robots" content="index, follow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UNRESTRICTED 2048">
+<meta name="twitter:description" content="Play 2048 online and care for your virtual pet.">
+<meta name="twitter:site" content="@cher3w5">
 
-  <link rel="canonical" href="https://unrestricted2048.xyz/">
+<!-- GOOGLE ADSENSE: ORIGINAL ACCOUNT PRESERVED -->
+<meta name="google-adsense-account" content="ca-pub-8529243829906018">
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
+crossorigin="anonymous"></script>
 
-  <!-- Open Graph Tags -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="UNRESTRICTED 2048">
-  <meta property="og:title" content="UNRESTRICTED 2048 by Cher. Studios">
-  <meta property="og:description"
-    content="Combine numbered tiles, earn rewards, and care for your virtual pet. Play free in your browser.">
-  <meta property="og:url" content="https://unrestricted2048.xyz/">
-
-  <!-- X / Twitter Card Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UNRESTRICTED 2048">
-  <meta name="twitter:description"
-    content="Play 2048 online for free and care for your virtual pet.">
-  <meta name="twitter:site" content="@cher3w5">
-
-  <!-- ===================================== -->
-  <!-- GOOGLE ADSENSE - ORIGINAL ACCOUNT -->
-  <!-- ===================================== -->
-
-  <meta name="google-adsense-account"
-    content="ca-pub-8529243829906018">
-
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
-    crossorigin="anonymous">
-  </script>
-
-  <!-- ===================================== -->
-  <!-- STRUCTURED DATA -->
-  <!-- ===================================== -->
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "UNRESTRICTED 2048 by Cher. Studios",
-    "url": "https://unrestricted2048.xyz/",
-    "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing.",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UNRESTRICTED 2048 by Cher. Studios",
+  "url": "https://unrestricted2048.xyz/",
+  "description": "A free 2048 puzzle game with virtual pet care and collectible rewards.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
-  <!-- ORIGINAL CSS -->
-  <link rel="stylesheet" href="styles.css">
-
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 
 <body>
+<main class="game">
 
-  <main class="game">
+<header class="top-bar">
+  <div>
+    <h1>UNRESTRICTED 2048</h1>
+    <p>by Cher. Studios</p>
+  </div>
 
-    <!-- ORIGINAL HEADER -->
+  <div class="scores">
+    <div class="score-box">
+      <span>Score</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="score-box">
+      <span>Best</span>
+      <strong id="best">0</strong>
+    </div>
+  </div>
+</header>
 
-    <header class="top-bar">
+<div class="actions">
+  <p>Join the numbers and reach the <strong>2048 tile!</strong></p>
+  <button id="new-game" type="button">New Game</button>
+</div>
 
+<div class="game-layout">
+
+  <section class="board-column" aria-label="2048 puzzle">
+    <div class="board" id="board" aria-label="2048 game board"></div>
+    <p class="hint">Use arrow keys or swipe to move</p>
+
+    <div class="overlay" id="overlay" hidden>
       <div>
-        <h1>UNRESTRICTED 2048</h1>
-        <p>by Cher. Studios</p>
+        <h2 id="overlay-title">Game Over</h2>
+        <button id="try-again" type="button">Try Again</button>
       </div>
+    </div>
+  </section>
 
-      <div class="scores">
+  <section class="pet-panel" aria-labelledby="pet-name">
+    <h2 id="pet-name">Your Pet</h2>
 
-        <div class="score-box">
-          <span>Score</span>
-          <strong id="score">0</strong>
-        </div>
-
-        <div class="score-box">
-          <span>Best</span>
-          <strong id="best">0</strong>
-        </div>
-
-      </div>
-
-    </header>
-
-    <!-- ORIGINAL GAME ACTIONS -->
-
-    <div class="actions">
-
-      <p>
-        Join the numbers and get to the
-        <strong>2048 tile!</strong>
-      </p>
-
-      <button id="new-game" type="button">
-        New Game
-      </button>
-
+    <div class="pet-avatar-wrap">
+      <div class="pet-avatar" id="pet-avatar"
+           role="img" aria-label="Baby pet">🐣</div>
+      <span id="pet-hat" class="pet-hat" aria-hidden="true"></span>
     </div>
 
-    <!-- GAME LAYOUT -->
+    <p class="pet-stage" id="pet-stage">Baby</p>
+    <p class="pet-xp">
+      <span id="pet-points">0</span> lifetime points
+    </p>
 
-    <div class="game-layout">
+    <div class="growth">
+      <div class="growth-track" role="progressbar"
+           id="growth-progress" aria-label="Growth progress"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="growth-fill" id="growth-fill"></div>
+      </div>
+      <p id="growth-message">Earn points to help your pet grow!</p>
+    </div>
 
-      <!-- ORIGINAL 2048 BOARD -->
+    <div class="pet-needs">
+      <div class="need">
+        <label for="hunger-meter">Fullness</label>
+        <progress id="hunger-meter" max="100" value="70"></progress>
+      </div>
+      <div class="need">
+        <label for="clean-meter">Cleanliness</label>
+        <progress id="clean-meter" max="100" value="80"></progress>
+      </div>
+      <div class="need">
+        <label for="happy-meter">Happiness</label>
+        <progress id="happy-meter" max="100" value="70"></progress>
+      </div>
+    </div>
 
-      <section class="board-column" aria-label="2048 puzzle">
+    <div class="pet-actions">
+      <button id="feed-pet" type="button">🍎 Feed</button>
+      <button id="bathe-pet" type="button">🫧 Bathe</button>
+      <button id="play-pet" type="button">🎾 Play</button>
+    </div>
 
-        <div
-          class="board"
-          id="board"
-          aria-label="2048 game board">
-        </div>
+    <p class="pet-message" id="pet-message" aria-live="polite">
+      Your pet is happy to meet you!
+    </p>
 
-        <p class="hint">
-          Use arrow keys or swipe to move
-        </p>
+    <div class="pet-reward-counter">
+      🐾 Pet Rewards: <span id="pet-reward-count">0</span>
+      <div class="reward-subtitle">✨ Bonus Tiles Earned ✨</div>
+    </div>
 
-        <!-- GAME OVER OVERLAY -->
+    <div class="pet-accessories">
+      <div>🎩 Hat Points: <span id="hat-points">0</span></div>
+      <div>🐣 Pet Age: <span id="pet-age">Baby</span></div>
+      <div>✨ Current Hat: <span id="current-hat">None</span></div>
 
-        <div class="overlay" id="overlay" hidden>
+      <div class="hat-progress">
+        <div class="hat-progress-fill" id="hat-progress-fill"></div>
+      </div>
+      <p id="next-hat">5 points to Baby Bow</p>
+    </div>
+  </section>
 
-          <div>
+</div>
+</main>
 
-            <h2 id="overlay-title">
-              Game Over
-            </h2>
+<nav class="website-links" aria-label="Website pages">
+  <a href="index.html">🎮 Play Game</a>
+  <a href="about.html">🌈 About</a>
+  <a href="contact.html">💌 Contact</a>
+  <a href="privacy.html">🔒 Privacy Policy</a>
+</nav>
 
-            <button id="try-again" type="button">
-              Try Again
-            </button>
+<footer>© 2026 Cher. Studios · UNRESTRICTED 2048</footer>
 
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ORIGINAL PET PANEL -->
-
-      <section class="pet-panel" aria-labelledby="pet-name">
-
-        <h2 id="pet-name">Your Pet</h2>
-
-        <!-- PET AVATAR AND HAT -->
-
-        <div class="pet-avatar-wrap">
-
-          <div
-            class="pet-avatar"
-            id="pet-avatar"
-            role="img"
-            aria-label="Baby pet">
-            🐣
-          </div>
-
-          <span id="pet-hat" class="pet-hat"></span>
-
-        </div>
-
-        <!-- PET GROWTH STAGE -->
-
-        <p class="pet-stage" id="pet-stage">
-          Baby
-        </p>
-
-        <p class="pet-xp">
-          <span id="pet-points">0</span>
-          lifetime points
-        </p>
-
-        <!-- PET GROWTH BAR -->
-
-        <div class="growth">
-
-          <div
-            class="growth-track"
-            role="progressbar"
-            id="growth-progress"
-            aria-label="Growth progress"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0">
-
-            <div
-              class="growth-fill"
-              id="growth-fill">
-            </div>
-
-          </div>
-
-          <p id="growth-message">
-            Earn points to help your pet grow!
-          </p>
-
-        </div>
-
-        <!-- PET NEEDS -->
-
-        <div class="pet-needs" aria-label="Pet care">
-
-          <div class="need">
-            <label for="hunger-meter">Fullness</label>
-            <progress id="hunger-meter" max="100" value="70"></progress>
-          </div>
-
-          <div class="need">
-            <label for="clean-meter">Cleanliness</label>
-            <progress id="clean-meter" max="100" value="80"></progress>
-          </div>
-
-          <div class="need">
-            <label for="happy-meter">Happiness</label>
-            <progress id="happy-meter" max="100" value="70"></progress>
-          </div>
-
-        </div>
-
-        <!-- ORIGINAL PET BUTTONS -->
-
-        <div class="pet-actions">
-
-          <button id="feed-pet" type="button">
-            🍎 Feed
-          </button>
-
-          <button id="bathe-pet" type="button">
-            🫧 Bathe
-          </button>
-
-          <button id="play-pet" type="button">
-            🎾 Play
-          </button>
-
-        </div>
-
-        <!-- ORIGINAL PET MESSAGE -->
-
-        <p class="pet-message" id="pet-message" aria-live="polite">
-          Your pet is happy to meet you!
-        </p>
-
-        <!-- NEW PET REWARD COUNTER -->
-
-        <div class="pet-reward-counter">
-
-          🐾 Pet Rewards:
-          <span id="pet-reward-count">0</span>
-
-          <div class="reward-subtitle">
-            ✨ Bonus Tiles Earned ✨
-          </div>
-
-        </div>
-
-        <!-- NEW HAT REWARD DISPLAY -->
-
-        <div class="pet-accessories">
-
-          <div>
-            🎩 Hat Points:
-            <span id="hat-points">0</span>
-          </div>
-
-          <div>
- 
+<div id="pet-reward-message" role="status" aria-live="polite"></div>
+</body>
+</html>
