@@ -7,7 +7,11 @@ let best = Number(localStorage.getItem("2048-best")) || 0;
 
 let petFeedingRewards = 0;
 
-function rewardPetFeeding() {
+function feedPet() {
+    // Your existing pet feeding code stays here.
+
+    rewardPetFeeding();
+}
     const bonusTiles = [2, 4, 8, 16, 32];
 
     const randomBonus =
@@ -25,7 +29,7 @@ function rewardPetFeeding() {
     }
 
     if (emptyCells.length === 0) {
-        showPetRewardMessage("Board full! No bonus tile available.");
+        showPetMessage("Board full! No bonus tile available.");
         return;
     }
 
