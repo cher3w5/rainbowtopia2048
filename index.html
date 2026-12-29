@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -6,47 +6,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#7026cc">
 
-  <title>2048 by Cher. Studios</title>
+  <!-- WEBSITE TITLE -->
+  <title>UNRESTRICTED 2048 | Cher. Studios</title>
 
-  <!-- Google Search SEO -->
-  <meta name="description" content="Play 2048 free online! Slide and combine matching numbered tiles to reach the 2048 tile in this fast, mobile-friendly puzzle game.">
+  <!-- GOOGLE SEARCH SEO -->
+  <meta
+    name="description"
+    content="Play UNRESTRICTED 2048 free online! Slide and combine matching numbered tiles, earn rewards, care for your virtual pet, and unlock adorable hats in this mobile-friendly puzzle game."
+  >
 
-  <meta name="keywords" content="2048, play 2048, 2048 game online, free 2048 puzzle, unrestricted 2048">
+  <meta
+    name="keywords"
+    content="2048, play 2048, unrestricted 2048, 2048 game online, free 2048 puzzle, virtual pet game"
+  >
 
   <meta name="robots" content="index, follow">
 
-  <link rel="canonical" href="https://unrestricted2048.xyz/">
+  <link
+    rel="canonical"
+    href="https://unrestricted2048.xyz/"
+  >
 
-  <!-- Open Graph Tags -->
+  <!-- OPEN GRAPH TAGS -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="2048 by Cher. Studios">
-  <meta property="og:title" content="2048 by Cher. Studios">
-  <meta property="og:description" content="Combine the numbers and get to the 2048 tile! Play free right in your browser.">
-  <meta property="og:url" content="https://unrestricted2048.xyz/">
 
-  <!-- X (Twitter) Card Tags -->
+  <meta
+    property="og:site_name"
+    content="UNRESTRICTED 2048"
+  >
+
+  <meta
+    property="og:title"
+    content="UNRESTRICTED 2048 | Cher. Studios"
+  >
+
+  <meta
+    property="og:description"
+    content="Combine numbered tiles, earn bonus rewards, and care for your virtual pet. Play free in your browser!"
+  >
+
+  <meta
+    property="og:url"
+    content="https://unrestricted2048.xyz/"
+  >
+
+  <!-- X / TWITTER CARD TAGS -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="2048 by Cher. Studios">
-  <meta name="twitter:description" content="Play 2048 online for free and care for your virtual pet.">
+
+  <meta
+    name="twitter:title"
+    content="UNRESTRICTED 2048 | Cher. Studios"
+  >
+
+  <meta
+    name="twitter:description"
+    content="Play 2048 online for free, earn bonus tiles, and care for your virtual pet."
+  >
+
   <meta name="twitter:site" content="@cher3w5">
 
-  <!-- Google AdSense Account Verification -->
-  <meta name="google-adsense-account" content="ca-pub-8529243829906018">
+  <!-- ===================================== -->
+  <!-- GOOGLE ADSENSE - KEEP THIS SECTION -->
+  <!-- ===================================== -->
 
-  <!-- Google AdSense Loader Script -->
-  <script async
+  <!-- Google AdSense Account Verification -->
+  <meta
+    name="google-adsense-account"
+    content="ca-pub-8529243829906018"
+  >
+
+  <!-- Official Google AdSense Loader -->
+  <script
+    async
     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
     crossorigin="anonymous">
   </script>
 
-  <!-- Structured Data -->
+  <!-- ===================================== -->
+  <!-- STRUCTURED DATA -->
+  <!-- ===================================== -->
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "2048 by Cher. Studios",
+    "name": "UNRESTRICTED 2048",
     "url": "https://unrestricted2048.xyz/",
-    "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow.",
+    "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing.",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Any",
     "isAccessibleForFree": true,
@@ -58,172 +104,266 @@
   }
   </script>
 
+  <!-- EXISTING STYLESHEET -->
   <link rel="stylesheet" href="styles.css">
 
-</head>
-  
-  
+  <!-- ADDITIONAL LAYOUT STYLES -->
+  <style>
 
-    <!--1. Google Adsense Account Verificaion Meta Tag -->
-     <meta name="google-adsense-account" content="ca-pub-8529243829906018">
-    <!--2. Required Adsense Loader Script-->
-    <script async src="https://googlesyndication.com"
-      crossorgin="anonymous"</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "2048 Pet Care Game",
-        "url": "https://unrestricted2048.xyz/",
-        "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow by feeding, bathing, and playing.",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Any",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+    /* PET ACTION BUTTONS */
+
+    .pet-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    .pet-actions button {
+      flex: 0 1 auto;
+      min-width: 95px;
+      min-height: 44px;
+      padding: 12px 15px;
+    }
+
+    /* PET REWARD COUNTER */
+
+    .pet-reward-counter {
+      background: linear-gradient(
+        135deg,
+        #ff69b4,
+        #a855f7,
+        #38bdf8
+      );
+
+      color: white;
+      padding: 15px;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      max-width: 350px;
+      margin: 15px auto;
+      box-sizing: border-box;
+    }
+
+    .reward-subtitle {
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .pet-reward-counter.reward-pop {
+      animation: rewardBounce 0.5s ease;
+    }
+
+    @keyframes rewardBounce {
+      0% {
+        transform: scale(1);
       }
-    </script>
-    <link rel="stylesheet" href="styles.css" />
-    <meta name="google-adsense-account" content="ca-pub-8529243829906018">
-  </head>
 
-   
-    <main class="game">
-      <header class="top-bar">
-<h1>2048</h1>
-<p>by Cher. Studios</p>
-        <div class="scores">
-          <div class="score-box">
-            <span>Score</span>
-            <strong id="score">0</strong>
-          </div>
-          <div class="score-box">
-            <span>Best</span>
-            <strong id="best">0</strong>
-          </div>
-        </div>
-      </header>
+      50% {
+        transform: scale(1.08);
+      }
 
-      <div class="">
-        <p>Join the numbers and get to the <strong>2048 tile!</strong></p>
-        <button id="new-game" type="button">New Game</button>
-      </div>
+      100% {
+        transform: scale(1);
+      }
+    }
 
-      <div class="game-layout">
-        <section class="board-column" aria-label="2048 puzzle">
-          <div class="board" id="board" aria-label="2048 game board"></div>
-          <p class="hint">Use arrow keys or swipe to move</p>
+    /* PET HAT REWARDS */
 
-          <div class="overlay" id="overlay" hidden>
-            <div>
-              <h2 id="overlay-title">Game Over</h2>
-              <button id="try-again" type="button">Try Again</button>
-            </div>
-          </div>
-        </section>
+    .pet-accessories {
+      background: linear-gradient(
+        135deg,
+        #ff69b4,
+        #a855f7,
+        #38bdf8
+      );
 
-        <section class="pet-panel" aria-labelledby="pet-name">
-          <h2 id="pet-name">Your Pet</h2>
-          <div class="pet-avatar" id="pet-avatar" role="img" aria-label="Baby pet">🐣</div>
-          <p class="pet-stage" id="pet-stage">Baby</p>
-          <p class="pet-xp"><span id="pet-points">0</span> lifetime points</p>
-          <div class="growth">
-            <div class="growth-track" role="progressbar" id="growth-progress" aria-label="Growth progress">
-              <div class="growth-fill" id="growth-fill"></div>
-            </div>
-            <p id="growth-message">Earn points to help your pet grow!</p>
-          </div>
+      color: white;
+      border-radius: 20px;
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 350px;
+      text-align: center;
+      font-weight: bold;
+      line-height: 1.7;
+      box-sizing: border-box;
+    }
 
-          <div class="pet-needs" aria-label="Pet care">
-            <div class="need">
-              <label for="hunger-meter">Fullness</label>
-              <progress id="hunger-meter" max="100" value="70"></progress>
-            </div>
-            <div class="need">
-              <label for="clean-meter">Cleanliness</label>
-              <progress id="clean-meter" max="100" value="80"></progress>
-            </div>
-            <div class="need">
-              <label for="happy-meter">Happiness</label>
-              <progress id="happy-meter" max="100" value="70"></progress>
-            </div>
-          </div>
-<!-- PET ACTION BUTTONS -->
-<div class="pet-actions">
-    <button id="feed-pet" type="button">🍎 Feed</button>
-    <button id="bathe-pet" type="button">🫧 Bathe</button>
-    <button id="play-pet" type="button">🎾 Play</button>
-</div>
+    /* PET ANIMATIONS */
 
-<!-- PET REWARD COUNTER -->
-<div class="pet-reward-counter">
-    🐾 Pet Rewards: <span id="pet-reward-count">0</span>
-    <div class="reward-subtitle">
-        ✨ Bonus Tiles Earned ✨
-    </div>
-</div>
+    .pet-spin {
+      animation: petSpin 1s ease-in-out;
+    }
 
-<!-- PET HAT REWARDS -->
-<div class="pet-accessories">
-    <div>🎩 Hat Points: <span id="hat-points">0</span></div>
-    <div>🐣 Pet Age: <span id="pet-age">Baby</span></div>
-    <div>✨ Current Hat: <span id="current-hat">None</span></div>
-</div>
-    </main>
+    .pet-flip {
+      animation: petFlip 1s ease-in-out;
+    }
 
-<script src="script.js"></script>
-  
-    <!-- UNRESTRICTED 2048 Website Links -->
+    .pet-bounce {
+      animation: petBounce 0.8s ease-in-out;
+    }
 
-<div class="website-links">
+    .pet-wiggle {
+      animation: petWiggle 0.8s ease-in-out;
+    }
 
-  <a href="index.html">🎮 Play Game</a>
+    @keyframes petSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
-  <a href="about.html">🌈 About</a>
+    @keyframes petFlip {
+      50% {
+        transform: rotateY(180deg);
+      }
 
-  <a href="contact.html">💌 Contact</a>
+      100% {
+        transform: rotateY(360deg);
+      }
+    }
 
-  <a href="privacy.html">🔒 Privacy Policy</a>
+    @keyframes petBounce {
+      50% {
+        transform: translateY(-45px) scale(1.15);
+      }
+    }
 
-</div>
+    @keyframes petWiggle {
+      25% {
+        transform: rotate(-20deg);
+      }
 
-<style>
+      50% {
+        transform: rotate(20deg);
+      }
 
-.website-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 25px;
-  margin-top: 30px;
-}
+      75% {
+        transform: rotate(-15deg);
+      }
+    }
 
-.website-links a {
-  background: linear-gradient(
-    90deg,
-    #ff65b5,
-    #a56cff
-  );
+    /* PET REWARD CELEBRATION */
 
-  color: white;
-  padding: 12px 22px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: bold;
-  font-family: Arial, sans-serif;
-  transition: transform 0.2s;
-}
+    #pet-reward-message {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
 
-.website-links a:hover {
-  transform: scale(1.08);
-}
+      background: linear-gradient(
+        135deg,
+        #ff4ecd,
+        #a855f7,
+        #38bdf8,
+        #22c55e
+      );
 
-</style>
-  </body>
-  <footer>
-  © 2026 Cher. Studios · 2048
-</footer>
-</html>
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      padding: 18px 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 0, 200, 0.6);
+
+      opacity: 0;
+      transition: 0.3s ease;
+      pointer-events: none;
+      z-index: 9999;
+      width: min(90%, 350px);
+      box-sizing: border-box;
+    }
+
+    #pet-reward-message.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* WEBSITE LINKS */
+
+    .website-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    .website-links a {
+      background: linear-gradient(
+        90deg,
+        #ff65b5,
+        #a56cff
+      );
+
+      color: white;
+      padding: 12px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      transition: transform 0.2s;
+    }
+
+    .website-links a:hover {
+      transform: scale(1.08);
+    }
+
+    /* MOBILE FRIENDLY */
+
+    @media (max-width: 600px) {
+      .pet-actions {
+        gap: 8px;
+      }
+
+      .pet-actions button {
+        min-width: 85px;
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      .pet-reward-counter,
+      .pet-accessories {
+        width: 95%;
+        font-size: 16px;
+      }
+
+      .website-links {
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .website-links a {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pet-spin,
+      .pet-flip,
+      .pet-bounce,
+      .pet-wiggle,
+      .pet-reward-counter.reward-pop {
+        animation: none;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ===================================== -->
+  <!-- MAIN GAME -->
+  <!-- ===================================== -->
+
+  <main class="game
