@@ -61,50 +61,6 @@ function saveGame() {
   }
 }
 
-// LOAD SAVED GAME
-function () {
-  try {
-    const saved = JSON.parse(localStorage.getItem("2048-game"));
-
-    if (
-      saved &&
-      Array.isArray(saved.grid) &&
-      saved.grid.length === size &&
-      saved.grid.every(row =>
-        Array.isArray(row) &&
-        row.length === size &&
-        row.every(value =>
-          Number.isInteger(value) && value >= 0
-        )
-      ) &&
-      Number.isFinite(saved.score) &&
-      saved.score >= 0
-    ) {
-      grid = saved.grid;
-      score = saved.score;
-
-      if (Number.isFinite(saved.best)) {
-        best = Math.max(best, saved.best);
-      }
-
-      localStorage.setItem("2048-best", best);
-      overlay.hidden = true;
-      render();
-
-    if (isGameOver()) {
-  showOverlay("Game Over");
-}
-
-return true;
-    }
-  } catch (error) {
-    console.warn("Could not load saved game:", error);
-  }
-
-  startGame();
-return false;
-
-}
 
 // PET DISPLAY
 function renderPet() {
@@ -257,14 +213,7 @@ function petSurprise() {
   petMessage.textContent =
     `🎁 PET SURPRISE! ${added} bonus tile(s) added!`;
 }
-  Object.entries(changes).forEach(([need, amount]) => {
-    pet[need] = Math.min(100, pet[need] + amount);
-  });
 
-  petMessage.textContent = message;
-  savePet();
-  renderPet();
-}
 
 // EMPTY BOARD
 function createEmptyGrid() {
@@ -339,10 +288,11 @@ function collapseLine(line) {
 // MOVE TILES
 function move(direction) {
 
-  // Don't move tiles while tutorial is open
+  // Prevent moves while tutorial is open
   if (howModal && !howModal.hidden) {
     return;
   }
+
   const previous = JSON.stringify(grid);
   let gained = 0;
 
@@ -351,10 +301,16 @@ function move(direction) {
 
     if (direction === "left" || direction === "right") {
       line = [...grid[i]];
-      if (direction === "right") line.reverse();
+
+      if (direction === "right") {
+        line.reverse();
+      }
     } else {
       line = grid.map(row => row[i]);
-      if (direction === "down") line.reverse();
+
+      if (direction === "down") {
+        line.reverse();
+      }
     }
 
     const collapsed = collapseLine(line);
@@ -375,8 +331,9 @@ function move(direction) {
     }
   }
 
-if (previous !== JSON.stringify(grid)) {
+  if (previous !== JSON.stringify(grid)) {
 
+    // Game points only
     score += gained;
 
     if (score > best) {
@@ -387,9 +344,9 @@ if (previous !== JSON.stringify(grid)) {
     saveGame();
     renderSliding(direction);
 
-} else {
+  } else {
 
-    // 💔 Blocked move penalty
+    // Blocked move: reduce all pet needs
     pet.fullness = Math.max(0, pet.fullness - 2);
     pet.cleanliness = Math.max(0, pet.cleanliness - 2);
     pet.happiness = Math.max(0, pet.happiness - 2);
@@ -399,14 +356,6 @@ if (previous !== JSON.stringify(grid)) {
 
     savePet();
     renderPet();
-}
-    if (score > best) {
-      best = score;
-    }
-
-    addRandomTile();
-    saveGame();
-    renderSliding(direction);
   }
 
   if (isGameOver()) {
@@ -415,6 +364,7 @@ if (previous !== JSON.stringify(grid)) {
     showOverlay("You Win!");
   }
 }
+
 
 // CHECK GAME OVER
 function isGameOver() {
