@@ -621,5 +621,51 @@ button:hover {
   outline-offset: 3px;
 }
 
+/* 🌈 HOW TO PLAY POPUP FIX */
 
-@
+.how-modal[hidden] {
+  display: none !important;
+}
+
+/* Keep popup above the game */
+.how-modal {
+  z-index: 9999;
+}
+
+/* Match navigation button styling */
+.website-links button {
+  background: linear-gradient(90deg, #ff65b5, #a56cff);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Make popup buttons interactive */
+.close-how,
+.got-it {
+  cursor: pointer;
+}
+
+/* Mobile popup improvements */
+@media (max-width: 600px) {
+  .how-popup {
+    width: 100%;
+    max-height: 85vh;
+    padding: 25px 15px;
+  }
+
+  .how-popup h2 {
+    font-size: 24px;
+  }
+
+  .how-popup h3 {
+    font-size: 18px;
+  }
+}
+
