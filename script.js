@@ -1,552 +1,403 @@
-/* 🌈 UNRESTRICTED 2048 | CHER. STUDIOS */
+// 🌈 UNRESTRICTED 2048 | Cher. Studios
 
-:root {
-  --board-size: min(92vw, 500px);
-  --gap: 10px;
-  --board: #5132a0;
-  --text: #ffffff;
+const size = 4;
+const $ = id => document.getElementById(id);
+
+const board = $("board");
+const overlay = $("overlay");
+const modal = $("howToPlayModal");
+
+let grid = [];
+let score = 0;
+let best = Number(localStorage.getItem("2048-best")) || 0;
+let won = false;
+
+// 🐣 PET STAGES
+const stages = [
+  { name: "Baby", emoji: "🐣", points: 0 },
+  { name: "Young", emoji: "🐥", points: 500 },
+  { name: "Grown", emoji: "🐤", points: 2000 },
+  { name: "Best Friend", emoji: "🐦", points: 6000 }
+];
+
+const defaultPet = {
+  points: 0,
+  fullness: 70,
+  cleanliness: 80,
+  happiness: 70
+};
+
+// 💾 STORAGE
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
-* {
-  box-sizing: border-box;
+let pet = { ...defaultPet, ...read("2048-pet", {}) };
+
+function save() {
+  try {
+    localStorage.setItem("2048-game", JSON.stringify({
+      grid, score, best, won
+    }));
+    localStorage.setItem("2048-best", best);
+    localStorage.setItem("2048-pet", JSON.stringify(pet));
+  } catch (error) {
+    console.error("Save failed:", error);
+  }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  font-family: "Clear Sans", Arial, sans-serif;
-  color: var(--text);
+// 🐣 PET DISPLAY
+const stageIndex = points =>
+  stages.reduce((i, stage, n) =>
+    points >= stage.points ? n : i, 0);
 
-  background:
-    radial-gradient(circle at 15% 15%, #ff70d9, transparent 30%),
-    radial-gradient(circle at 85% 20%, #46dfff, transparent 30%),
-    radial-gradient(circle at 50% 90%, #a44dff, transparent 40%),
-    linear-gradient(135deg, #302080, #5936ba, #164cba);
-  background-attachment: fixed;
+function renderPet() {
+  const index = stageIndex(pet.points);
+  const stage = stages[index];
+  const next = stages[index + 1];
+
+  $("pet-avatar").textContent = stage.emoji;
+  $("pet-avatar").setAttribute("aria-label", `${stage.name} pet`);
+  $("pet-stage").textContent = stage.name;
+  $("pet-points").textContent = pet.points;
+
+  ["fullness", "cleanliness", "happiness"].forEach((need, i) => {
+    $(["hunger-meter", "clean-meter", "happy-meter"][i]).value = pet[need];
+  });
+
+  const progress = next
+    ? Math.min(100, (pet.points - stage.points) /
+      (next.points - stage.points) * 100)
+    : 100;
+
+  $("growth-fill").style.width = `${progress}%`;
+  $("growth-message").textContent = next
+    ? `${next.points - pet.points} points to ${next.name}`
+    : "Your pet is all grown up! 💖";
+
+  $("growth-progress").setAttribute("aria-valuenow", Math.round(progress));
+  $("growth-progress").setAttribute("aria-valuetext",
+    next ? `${Math.round(progress)}% to ${next.name}` : "Fully grown");
 }
 
-/* 🎮 GAME LAYOUT */
+// 🍎 PET CARE
+function care(need, amount, message) {
+  const previous = stageIndex(pet.points);
 
-.game {
-  width: min(94vw, 920px);
-  padding: 20px 0;
+  pet[need] = Math.min(100, pet[need] + amount);
+  pet.points += amount;
+
+  $("pet-message").textContent = `${message} +${amount} pet points!`;
+
+  renderPet();
+
+  if (stageIndex(pet.points) > previous) surprise();
+
+  save();
 }
 
-.top-bar,
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+// 🌪️ PET SURPRISES
+function surprise() {
+  if (Math.random() < 0.01) {
+    newGame(false);
+    $("pet-message").textContent =
+      "🌪️ Tornado! Game score reset. Pet points are safe!";
+    return;
+  }
+
+  const rewards = Math.random() < 0.5 ? [32] : [8, 8];
+  let added = 0;
+
+  rewards.forEach(value => {
+    const empty = [];
+
+    grid.forEach((row, y) =>
+      row.forEach((tile, x) => {
+        if (!tile) empty.push([y, x]);
+      })
+    );
+
+    if (empty.length) {
+      const [y, x] = empty[Math.floor(Math.random() * empty.length)];
+      grid[y][x] = value;
+      added++;
+    }
+  });
+
+  $("pet-message").textContent =
+    `🎁 Surprise! ${added} bonus tile(s) added!`;
+
+  render();
+  save();
 }
 
-.top-bar h1 {
-  margin: 0 0 12px;
-  font-size: clamp(40px, 8vw, 76px);
-  line-height: 1;
-  color: white;
-  text-shadow:
-    0 3px 0 #7635bd,
-    0 6px 15px #241052,
-    0 0 20px #f9a8ff;
-}
+// 🎮 BOARD
+const emptyGrid = () =>
+  Array.from({ length: size }, () => Array(size).fill(0));
 
-.actions {
-  margin: 12px 0 20px;
-}
+function addTile() {
+  const empty = [];
 
-.actions p {
-  margin: 0;
-}
-
-.scores {
-  display: flex;
-  gap: 8px;
-}
-
-.score-box {
-  min-width: 85px;
-  padding: 10px;
-  text-align: center;
-  text-transform: uppercase;
-  font-size: 13px;
-  font-weight: bold;
-  border-radius: 14px;
-  border: 2px solid #c5a6ff;
-  background: linear-gradient(#8d6be4, #51329e);
-  box-shadow: 0 4px 0 #35206b;
-}
-
-.score-box strong {
-  display: block;
-  font-size: 24px;
-}
-
-/* 🌈 BUTTONS */
-
-button {
-  padding: 12px 16px;
-  border: 1px solid #e2baff;
-  border-radius: 12px;
-  background: linear-gradient(#bb71ff, #7431d1);
-  box-shadow: 0 4px 0 #49208c;
-  color: white;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: linear-gradient(#d395ff, #9146e8);
-}
-
-/* 🎲 BOARD */
-
-.game-layout {
-  display: grid;
-  grid-template-columns: var(--board-size) minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
-}
-
-.board-column {
-  position: relative;
-  min-width: 0;
-}
-
-.board {
-  width: 100%;
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: var(--gap);
-  padding: 12px;
-  border: 3px solid #d5b5ff;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #7454c9, #352078);
-  touch-action: none;
-
-  box-shadow:
-    0 8px 0 #29175c,
-    0 12px 25px rgba(20, 5, 65, 0.5),
-    0 0 25px rgba(190, 130, 255, 0.6);
-}
-
-/* ✨ 3D TILES */
-
-.tile {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  min-width: 0;
-  border-radius: 14px;
-  background: rgba(24, 12, 65, 0.4);
-  color: white;
-  font-size: clamp(24px, 6vw, 52px);
-  font-weight: 900;
-  text-shadow: 0 2px 3px rgba(0,0,0,0.35);
-}
-
-.tile[data-value] {
-  background: linear-gradient(
-    155deg,
-    var(--light),
-    var(--tile-color) 48%,
-    var(--dark)
+  grid.forEach((row, y) =>
+    row.forEach((value, x) => {
+      if (!value) empty.push([y, x]);
+    })
   );
 
-  border: 2px solid rgba(255,255,255,0.65);
+  if (!empty.length) return;
 
-  box-shadow:
-    inset 0 4px 5px rgba(255,255,255,0.65),
-    inset 0 -6px 8px rgba(0,0,0,0.2),
-    0 5px 0 var(--dark),
-    0 7px 10px rgba(0,0,0,0.3);
-
-  animation: tilePop 160ms ease-out;
+  const [y, x] = empty[Math.floor(Math.random() * empty.length)];
+  grid[y][x] = Math.random() < 0.9 ? 2 : 4;
 }
 
-.tile[data-value]::before {
-  content: "";
-  position: absolute;
-  top: 3%;
-  left: 6%;
-  width: 88%;
-  height: 30%;
-  border-radius: 10px 10px 50% 50%;
-  background: linear-gradient(
-    rgba(255,255,255,0.65),
-    rgba(255,255,255,0.05)
+function render() {
+  board.replaceChildren();
+
+  grid.flat().forEach(value => {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+
+    if (value) {
+      tile.textContent = value;
+      tile.dataset.value = value;
+    }
+
+    board.appendChild(tile);
+  });
+
+  $("score").textContent = score;
+  $("best").textContent = best;
+  renderPet();
+}
+
+// ✨ MERGING
+function merge(line) {
+  const numbers = line.filter(Boolean);
+  const result = [];
+  let points = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] === numbers[i + 1]) {
+      numbers[i] *= 2;
+      points += numbers[i];
+      i++;
+    }
+    result.push(numbers[i]);
+  }
+
+  return {
+    line: [...result, ...Array(size - result.length).fill(0)],
+    points
+  };
+}
+
+// 🏆 GAME STATUS
+function gameOver() {
+  if (grid.flat().includes(0)) return false;
+
+  return grid.every((row, y) =>
+    row.every((value, x) =>
+      (x === size - 1 || value !== row[x + 1]) &&
+      (y === size - 1 || value !== grid[y + 1][x])
+    )
   );
-  pointer-events: none;
 }
 
-/* 🌈 RAINBOW TILE COLORS */
-
-.tile[data-value="2"] {
-  --light: #a4b8ff;
-  --tile-color: #506bff;
-  --dark: #2936bb;
+function showOverlay(message) {
+  $("overlay-title").textContent = message;
+  overlay.hidden = false;
 }
 
-.tile[data-value="4"] {
-  --light: #9affed;
-  --tile-color: #00c9b7;
-  --dark: #007e87;
-}
+// ⬅️➡️ MOVEMENT
+function move(direction) {
+  if ((modal && !modal.hidden) || !overlay.hidden) return;
 
-.tile[data-value="8"] {
-  --light: #ffb4f1;
-  --tile-color: #f33cbf;
-  --dark: #a41188;
-}
+  const before = JSON.stringify(grid);
+  let gained = 0;
 
-.tile[data-value="16"] {
-  --light: #ffd4a0;
-  --tile-color: #ff8133;
-  --dark: #c44212;
-}
+  for (let i = 0; i < size; i++) {
+    const horizontal = ["left", "right"].includes(direction);
+    const reverse = ["right", "down"].includes(direction);
 
-.tile[data-value="32"] {
-  --light: #e1b3ff;
-  --tile-color: #a23bff;
-  --dark: #6120ba;
-}
+    let line = horizontal
+      ? [...grid[i]]
+      : grid.map(row => row[i]);
 
-.tile[data-value="64"] {
-  --light: #ffb4cc;
-  --tile-color: #ff3974;
-  --dark: #b51750;
-}
+    if (reverse) line.reverse();
 
-.tile[data-value="128"] {
-  --light: #ffc5f4;
-  --tile-color: #ec3b99;
-  --dark: #a31970;
-}
+    const merged = merge(line);
+    gained += merged.points;
 
-.tile[data-value="256"] {
-  --light: #fff4a6;
-  --tile-color: #ffbf22;
-  --dark: #d67b08;
-}
+    if (reverse) merged.line.reverse();
 
-.tile[data-value="512"] {
-  --light: #c2ff9b;
-  --tile-color: #54d62b;
-  --dark: #208b23;
-}
-
-.tile[data-value="1024"] {
-  --light: #f5aaff;
-  --tile-color: #d52eff;
-  --dark: #8416b8;
-}
-
-.tile[data-value="2048"] {
-  --light: #fff9b5;
-  --tile-color: #ffcb16;
-  --dark: #ed7900;
-  box-shadow:
-    inset 0 4px 8px white,
-    0 5px 0 #c46c00,
-    0 0 22px #ffdf4d;
-}
-
-.tile[data-value="128"],
-.tile[data-value="256"],
-.tile[data-value="512"] {
-  font-size: clamp(20px, 5vw, 42px);
-}
-
-.tile[data-value="1024"],
-.tile[data-value="2048"] {
-  font-size: clamp(17px, 4vw, 36px);
-}
-
-@keyframes tilePop {
-  from {
-    transform: scale(0.85);
-    opacity: 0.7;
+    merged.line.forEach((value, j) => {
+      if (horizontal) grid[i][j] = value;
+      else grid[j][i] = value;
+    });
   }
 
-  to {
-    transform: scale(1);
-    opacity: 1;
+  if (before === JSON.stringify(grid)) {
+    ["fullness", "cleanliness", "happiness"].forEach(need => {
+      pet[need] = Math.max(0, pet[need] - 2);
+    });
+
+    $("pet-message").textContent =
+      "💔 Blocked move! -2 to all pet needs.";
+  } else {
+    score += gained;
+    best = Math.max(best, score);
+    addTile();
+  }
+
+  render();
+  save();
+
+  if (gameOver()) showOverlay("Game Over");
+  else if (!won && grid.flat().includes(2048)) {
+    won = true;
+    save();
+    showOverlay("You Win!");
   }
 }
 
-/* 🐣 VIRTUAL PET */
+// 🎮 NEW GAME
+function newGame(showTutorial = true) {
+  grid = emptyGrid();
+  score = 0;
+  won = false;
+  overlay.hidden = true;
 
-.pet-panel {
-  padding: 20px;
-  text-align: center;
-  border: 2px solid #d4b5ff;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #7955c7, #46308d);
+  addTile();
+  addTile();
 
-  box-shadow:
-    0 6px 0 #302064,
-    0 0 20px rgba(200,150,255,0.4);
+  render();
+  save();
+
+  if (showTutorial) openTutorial();
 }
 
-.pet-panel h2 {
-  margin: 0;
-  font-size: 26px;
+// 🌈 HOW TO PLAY
+let previousFocus;
+
+function openTutorial() {
+  if (!modal) return;
+  previousFocus = document.activeElement;
+  modal.hidden = false;
+  $("closeHowToPlay")?.focus();
 }
 
-.pet-avatar {
-  min-height: 104px;
-  display: grid;
-  place-items: center;
-  font-size: 76px;
+function closeTutorial() {
+  if (!modal) return;
+  modal.hidden = true;
+  if (previousFocus?.isConnected) previousFocus.focus();
 }
 
-.pet-stage {
-  margin: 0;
-  font-size: 20px;
-  font-weight: bold;
-}
+$("howToPlayBtn")?.addEventListener("click", openTutorial);
+$("closeHowToPlay")?.addEventListener("click", closeTutorial);
+$("gotItBtn")?.addEventListener("click", closeTutorial);
 
-.pet-xp {
-  margin: 6px 0 12px;
-  font-size: 14px;
-}
+modal?.addEventListener("click", e => {
+  if (e.target === modal) closeTutorial();
+});
 
-.growth-track {
-  height: 12px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #d8cfc2;
-}
-
-.growth-fill {
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    #ff48ba,
-    #ffdd43,
-    #46e9a2,
-    #46baff,
-    #bd61ff
-  );
-  transition: width 180ms ease;
-}
-
-.growth p {
-  min-height: 34px;
-  margin: 6px 0 14px;
-  font-size: 13px;
-}
-
-.pet-needs {
-  display: grid;
-  gap: 10px;
-  text-align: left;
-}
-
-.need {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.need progress {
-  width: 100px;
-  height: 12px;
-  accent-color: #8fba69;
-}
-
-.pet-actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 18px;
-}
-
-.pet-actions button {
-  padding: 10px 5px;
-  font-size: 13px;
-}
-
-.pet-message {
-  min-height: 36px;
-  margin: 12px 0 0;
-  font-size: 13px;
-}
-
-/* 🏆 GAME OVER */
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border-radius: 22px;
-  background: rgba(62, 30, 130, 0.85);
-}
-
-.overlay[hidden] {
-  display: none;
-}
-
-.overlay h2 {
-  margin: 0 0 20px;
-  font-size: clamp(36px, 10vw, 64px);
-}
-
-.hint {
-  text-align: center;
-  font-size: 14px;
-}
-
-/* 🌈 HOW TO PLAY POPUP */
-
-.how-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  background: rgba(35, 10, 65, 0.65);
-}
-
-.how-modal[hidden] {
-  display: none !important;
-}
-
-.how-popup {
-  position: relative;
-  width: 100%;
-  max-width: 450px;
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: 30px 22px;
-  text-align: center;
-  border: 4px solid #ff69d2;
-  border-radius: 25px;
-  background: linear-gradient(135deg, #fff0fa, #f0e4ff, #e0f7ff);
-  box-shadow: 0 0 35px #ff69d2;
-}
-
-.how-popup h2 {
-  color: #d633a6;
-}
-
-.how-popup h3 {
-  color: #8540d8;
-}
-
-.how-popup p {
-  color: #333;
-  line-height: 1.6;
-}
-
-.close-how {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  width: 35px;
-  height: 35px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #ff4db8;
-}
-
-.merge-example {
-  margin: 20px 0;
-  font-size: 22px;
-  font-weight: bold;
-  color: #8540d8;
-}
-
-.merge-example span {
-  display: inline-block;
-  padding: 12px;
-  border-radius: 12px;
-  background: #ffb3e6;
-  color: #333;
-}
-
-.got-it {
-  padding: 14px 25px;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(90deg, #ff4db8, #974dff);
-}
-
-/* 🌈 NAVIGATION */
-
-.website-links button {
-  margin: 0;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(90deg, #ff65b5, #a56cff);
-  box-shadow: none;
-}
-
-/* 📱 MOBILE */
-
-@media (max-width: 800px) {
-  .game-layout {
-    grid-template-columns: minmax(0, 1fr);
+// ⌨️ KEYBOARD
+document.addEventListener("keydown", e => {
+  if (modal && !modal.hidden && e.key === "Escape") {
+    e.preventDefault();
+    closeTutorial();
+    return;
   }
 
-  .board {
-    max-width: 500px;
-    margin: auto;
-  }
+  const directions = {
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    ArrowUp: "up",
+    ArrowDown: "down"
+  };
 
-  .pet-panel {
-    width: min(100%, 500px);
-    justify-self: center;
+  if (directions[e.key]) {
+    e.preventDefault();
+    move(directions[e.key]);
   }
+});
+
+// 🎮 BUTTONS
+$("new-game")?.addEventListener("click", () => newGame());
+$("try-again")?.addEventListener("click", () => newGame());
+
+[
+  ["feed-pet", "fullness", 35, "🍎 Yum!"],
+  ["bathe-pet", "cleanliness", 40, "🫧 So clean!"],
+  ["play-pet", "happiness", 35, "🎾 So fun!"]
+].forEach(([id, need, amount, message]) => {
+  $(id)?.addEventListener("click", () => care(need, amount, message));
+});
+
+$("save-game")?.addEventListener("click", () => {
+  save();
+  alert("💾 Game saved!");
+});
+
+// 📱 MOBILE SWIPE
+let touchStart;
+
+board.addEventListener("touchstart", e => {
+  touchStart = {
+    x: e.changedTouches[0].clientX,
+    y: e.changedTouches[0].clientY
+  };
+}, { passive: true });
+
+board.addEventListener("touchend", e => {
+  if (!touchStart) return;
+
+  const dx = e.changedTouches[0].clientX - touchStart.x;
+  const dy = e.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+
+  move(Math.abs(dx) > Math.abs(dy)
+    ? dx > 0 ? "right" : "left"
+    : dy > 0 ? "down" : "up");
+});
+
+// 💾 LOAD SAVED GAME
+const saved = read("2048-game", null);
+
+if (
+  saved &&
+  Array.isArray(saved.grid) &&
+  saved.grid.length === size &&
+  saved.grid.every(row =>
+    Array.isArray(row) &&
+    row.length === size &&
+    row.every(n => Number.isInteger(n) && n >= 0)
+  )
+) {
+  grid = saved.grid;
+  score = Number.isFinite(saved.score) ? saved.score : 0;
+  best = Math.max(best, Number(saved.best) || 0);
+  won = saved.won ?? saved.hasShownWin ?? false;
+
+  render();
+
+  if (gameOver()) showOverlay("Game Over");
+} else {
+  newGame(false);
 }
 
-@media (max-width: 600px) {
-  .top-bar,
-  .actions {
-    flex-wrap: wrap;
-  }
+// 🌈 SHOW TUTORIAL ON PAGE LOAD
+openTutorial();
 
-  .top-bar h1 {
-    font-size: clamp(36px, 10vw, 58px);
-  }
+// 💾 AUTO SAVE
+setInterval(save, 5000);
+window.addEventListener("pagehide", save);
 
-  .game {
-    width: 94vw;
-  }
-
-  .how-popup {
-    padding: 25px 15px;
-  }
-
-  .how-popup h2 {
-    font-size: 24px;
-  }
-
-  .how-popup h3 {
-    font-size: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile[data-value] {
-    animation: none;
-  }
-}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) save();
+});
