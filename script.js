@@ -404,3 +404,180 @@ if (document.readyState === "loading") {
 } else {
   openHowToPlay();
 }
+// =====================================
+// 🌈 UNRESTRICTED 2048 GAME STARTUP
+// =====================================
+
+// START NEW GAME
+function startGame() {
+  grid = createEmptyGrid();
+  score = 0;
+
+  overlay.hidden = true;
+
+  addRandomTile();
+  addRandomTile();
+
+  saveGame();
+  render();
+
+  // Show tutorial every new game
+  openHowToPlay();
+}
+
+// LOAD SAVED GAME
+function loadGame() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("2048-game")
+    );
+
+    if (
+      saved &&
+      Array.isArray(saved.grid) &&
+      saved.grid.length === size &&
+      saved.grid.every(row =>
+        Array.isArray(row) &&
+        row.length === size &&
+        row.every(value =>
+          Number.isInteger(value) && value >= 0
+        )
+      ) &&
+      Number.isFinite(saved.score) &&
+      saved.score >= 0
+    ) {
+      grid = saved.grid;
+      score = saved.score;
+
+      best = Math.max(best, saved.best || 0);
+
+      overlay.hidden = true;
+      render();
+
+      if (isGameOver()) {
+        showOverlay("Game Over");
+      }
+
+      return true;
+    }
+  } catch (error) {
+    console.warn("Could not restore game:", error);
+  }
+
+  startGame();
+  return false;
+}
+
+// NEW GAME BUTTON
+document.querySelector("#new-game")
+  ?.addEventListener("click", startGame);
+
+// TRY AGAIN BUTTON
+document.querySelector("#try-again")
+  ?.addEventListener("click", startGame);
+
+// PET BUTTONS
+document.querySelector("#feed-pet")
+  ?.addEventListener("click", () => {
+    care("Yum! Your pet enjoyed a tasty snack.", {
+      fullness: 35
+    });
+  });
+
+document.querySelector("#bathe-pet")
+  ?.addEventListener("click", () => {
+    care("So fresh and clean!", {
+      cleanliness: 40
+    });
+  });
+
+document.querySelector("#play-pet")
+  ?.addEventListener("click", () => {
+    care("Your pet had a great time playing!", {
+      happiness: 35
+    });
+  });
+
+// KEYBOARD CONTROLS
+window.addEventListener("keydown", event => {
+  const directions = {
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    ArrowUp: "up",
+    ArrowDown: "down"
+  };
+
+  if (directions[event.key]) {
+    event.preventDefault();
+    move(directions[event.key]);
+  }
+});
+
+// MOBILE SWIPE CONTROLS
+let touchStart = null;
+
+board.addEventListener("touchstart", event => {
+  const touch = event.changedTouches[0];
+
+  touchStart = {
+    x: touch.clientX,
+    y: touch.clientY
+  };
+}, { passive: true });
+
+board.addEventListener("touchend", event => {
+  if (!touchStart) return;
+
+  const touch = event.changedTouches[0];
+
+  const dx = touch.clientX - touchStart.x;
+  const dy = touch.clientY - touchStart.y;
+
+  touchStart = null;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) {
+    return;
+  }
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    move(dx > 0 ? "right" : "left");
+  } else {
+    move(dy > 0 ? "down" : "up");
+  }
+});
+
+// SLIDING ANIMATION
+function renderSliding(direction) {
+  render();
+}
+
+// MANUAL SAVE BUTTON
+document.querySelector("#save-game")
+  ?.addEventListener("click", () => {
+    saveGame();
+    alert("💾 Game saved!");
+  });
+
+// RESTORE SAVED GAME OR START NEW GAME
+const gameRestored = loadGame();
+
+// AUTO SAVE EVERY 5 SECONDS
+setInterval(() => {
+  saveGame();
+}, 5000);
+
+// SAVE WHEN LEAVING PAGE
+window.addEventListener("pagehide", () => {
+  saveGame();
+});
+
+// SAVE WHEN SWITCHING TABS
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    saveGame();
+  }
+});
+
+if (gameRestored) {
+  console.log("💾 Saved game restored!");
+}
