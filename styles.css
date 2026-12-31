@@ -666,6 +666,37 @@ button:hover {
 
   .how-popup h3 {
     font-size: 18px;
+
+    /* 🌈 BOARD VISIBILITY FIX */
+
+.game-layout {
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+}
+
+.board-column {
+  min-width: 0;
+  width: 100%;
+}
+
+.board {
+  display: grid !important;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  visibility: visible !important;
+}
+
+@media (max-width: 800px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board {
+    margin: 0 auto;
+  }
+}
   }
 }
 
