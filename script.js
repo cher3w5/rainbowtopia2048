@@ -531,6 +531,32 @@ document.addEventListener("keydown", function(event) {
     } else if (!event.shiftKey && current >= focusable.length - 1) {
       event.preventDefault();
       closeHow.focus();
+
+      // 🌈 SHOW HOW TO PLAY ON FIRST VISIT
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const howModal = document.getElementById("howToPlayModal");
+  const closeButton = document.getElementById("closeHowToPlay");
+
+  // Check if player has already seen instructions
+  const hasSeenInstructions = localStorage.getItem("unrestricted2048TutorialSeen");
+
+  if (!hasSeenInstructions && howModal) {
+
+    // Show instructions automatically
+    howModal.hidden = false;
+
+    // Remember that instructions were shown
+    localStorage.setItem("unrestricted2048TutorialSeen", "true");
+
+    // Focus the close button
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+});
     }
   }
 });
