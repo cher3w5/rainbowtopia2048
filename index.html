@@ -1,410 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    
-  <!-- SEO -->
-  <meta name="description"
-    content="Play UNRESTRICTED 2048 free online by Cher. Studios! Merge tiles, reach 2048, earn points, and help your virtual pet grow.">
+<title>UNRESTRICTED 2048 | Cher. Studios</title>
 
-  <meta name="keywords"
-    content="UNRESTRICTED 2048, 2048, free 2048 game, 2048 puzzle, 2048 pet game">
+<!-- SEO -->
+<meta name="description"
+content="Play UNRESTRICTED 2048 free online by Cher. Studios! Merge tiles, reach 2048, earn points, and help your virtual pet grow.">
 
-  <meta name="robots" content="index, follow">
+<meta name="keywords"
+content="UNRESTRICTED 2048, 2048, free 2048 game, 2048 puzzle, 2048 pet game">
 
-  <link rel="canonical" href="https://unrestricted2048.xyz/">
+<meta name="robots" content="index, follow">
 
-  <!-- Social Sharing -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="UNRESTRICTED 2048">
-  <meta property="og:title" content="UNRESTRICTED 2048 | Cher. Studios">
-  <meta property="og:description"
-    content="Play 2048 online, merge tiles, and help your virtual pet grow!">
-  <meta property="og:url" content="https://unrestricted2048.xyz/">
+<link rel="canonical" href="https://unrestricted2048.xyz/">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="UNRESTRICTED 2048">
-  <meta name="twitter:description"
-    content="Play UNRESTRICTED 2048 for free and care for your virtual pet.">
-  <meta name="twitter:site" content="@cher3w5">
+<!-- SOCIAL SHARING -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNRESTRICTED 2048">
+<meta property="og:title" content="UNRESTRICTED 2048 | Cher. Studios">
 
-  <!-- Google AdSense -->
-  <meta name="google-adsense-account"
-    content="ca-pub-8529243829906018">
+<meta property="og:description"
+content="Play 2048 online, merge tiles, and help your virtual pet grow!">
 
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
-    crossorigin="anonymous"></script>
+<meta property="og:url" content="https://unrestricted2048.xyz/">
 
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "UNRESTRICTED 2048",
-    "url": "https://unrestricted2048.xyz/",
-    "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow.",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UNRESTRICTED 2048">
+
+<meta name="twitter:description"
+content="Play UNRESTRICTED 2048 for free and care for your virtual pet.">
+
+<meta name="twitter:site" content="@cher3w5">
+
+<!-- GOOGLE ADSENSE -->
+<meta name="google-adsense-account"
+content="ca-pub-8529243829906018">
+
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529243829906018"
+crossorigin="anonymous"></script>
+
+<!-- STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UNRESTRICTED 2048",
+  "url": "https://unrestricted2048.xyz/",
+  "description": "Play 2048 online for free. Merge tiles, earn points, and help your virtual pet grow.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
-  <!-- Existing Game Styles -->
-  <link rel="stylesheet" href="styles.css">
+<!-- EXISTING GAME STYLES -->
+<link rel="stylesheet" href="styles.css">
 
-  <style>
-    .website-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      padding: 25px;
-      margin-top: 30px;
-    }
+<style>
+.website-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 25px;
+  margin-top: 30px;
+}
 
-    .website-links a {
-      background: linear-gradient(90deg, #ff65b5, #a56cff);
-      color: white;
-      padding: 12px 22px;
-      border-radius: 25px;
-      text-decoration: none;
-      font-weight: bold;
-      font-family: Arial, sans-serif;
-    }
+.website-links a,
+.website-links button {
+  background: linear-gradient(90deg, #ff65b5, #a56cff);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0;
+}
 
-    .website-links a:hover {
-      transform: scale(1.08);
-    }
+.website-links a:hover,
+.website-links button:hover {
+  transform: scale(1.08);
+}
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-    }
-  </style>
+footer {
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.how-modal[hidden] {
+  display: none !important;
+}
+</style>
 
 </head>
 
 <body>
- <!-- HOW TO PLAY POPUP -->
+
+<!-- GAME -->
+<main class="game">
+
+<header class="top-bar">
+
+<div>
+<h1>UNRESTRICTED 2048</h1>
+<p>by Cher. Studios</p>
+</div>
+
+<div class="scores">
+
+<div class="score-box">
+<span>Score</span>
+<strong id="score">0</strong>
+</div>
+
+<div class="score-box">
+<span>Best</span>
+<strong id="best">0</strong>
+</div>
+
+</div>
+
+</header>
+
+<!-- GAME CONTROLS -->
+<div class="actions">
+
+<p>
+Join the numbers and get to the
+<strong>2048 tile!</strong>
+</p>
+
+<button id="new-game" type="button">
+New Game
+</button>
+
+<button id="save-game" type="button">
+💾 Save Game
+</button>
+
+</div>
+
+<!-- GAME LAYOUT -->
+<div class="game-layout">
+
+<!-- 2048 BOARD -->
+<section class="board-column" aria-label="2048 puzzle">
+
+<div class="board"
+id="board"
+aria-label="2048 game board">
+</div>
+
+<p class="hint">
+Use arrow keys or swipe to move
+</p>
+
+<!-- GAME OVER -->
+<div class="overlay" id="overlay" hidden>
+
+<div>
+<h2 id="overlay-title">Game Over</h2>
+
+<button id="try-again" type="button">
+Try Again
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VIRTUAL PET -->
+<section class="pet-panel" aria-labelledby="pet-name">
+
+<h2 id="pet-name">Your Pet</h2>
+
+<div class="pet-avatar"
+id="pet-avatar"
+role="img"
+aria-label="Baby pet">
+🐣
+</div>
+
+<p class="pet-stage" id="pet-stage">
+Baby
+</p>
+
+<p class="pet-xp">
+<span id="pet-points">0</span>
+lifetime points
+</p>
+
+<!-- PET GROWTH -->
+<div class="growth">
+
+<div class="growth-track"
+role="progressbar"
+id="growth-progress"
+aria-label="Growth progress"
+aria-valuemin="0"
+aria-valuemax="100"
+aria-valuenow="0">
+
+<div class="growth-fill"
+id="growth-fill">
+</div>
+
+</div>
+
+<p id="growth-message">
+Earn points to help your pet grow!
+</p>
+
+</div>
+
+<!-- PET NEEDS -->
+<div class="pet-needs" aria-label="Pet care">
+
+<div class="need">
+<label for="hunger-meter">Fullness</label>
+<progress id="hunger-meter" max="100" value="70"></progress>
+</div>
+
+<div class="need">
+<label for="clean-meter">Cleanliness</label>
+<progress id="clean-meter" max="100" value="80"></progress>
+</div>
+
+<div class="need">
+<label for="happy-meter">Happiness</label>
+<progress id="happy-meter" max="100" value="70"></progress>
+</div>
+
+</div>
+
+<!-- PET BUTTONS -->
+<div class="pet-actions">
+
+<button id="feed-pet" type="button">
+🍎 Feed
+</button>
+
+<button id="bathe-pet" type="button">
+🫧 Bathe
+</button>
+
+<button id="play-pet" type="button">
+🎾 Play
+</button>
+
+</div>
+
+<p class="pet-message"
+id="pet-message"
+aria-live="polite">
+Your pet is happy to meet you!
+</p>
+
+</section>
+
+</div>
+
+</main>
+
+<!-- WEBSITE NAVIGATION -->
+<nav class="website-links" aria-label="Website navigation">
+
+<button id="howToPlayBtn" type="button">
+🌈 How to Play
+</button>
+
+<a href="index.html">🎮 Play Game</a>
+
+<a href="about.html">🌈 About</a>
+
+<a href="contact.html">💌 Contact</a>
+
+<a href="privacy.html">🔒 Privacy Policy</a>
+
+</nav>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Cher. Studios · UNRESTRICTED 2048
+</footer>
+
+<!-- HOW TO PLAY POPUP -->
 <div id="howToPlayModal" class="how-modal" hidden>
 
-  <div class="how-popup" role="dialog"
-       aria-modal="true"
-       aria-labelledby="howTitle">
+<div class="how-popup"
+role="dialog"
+aria-modal="true"
+aria-labelledby="howTitle"
+tabindex="-1">
 
-    <button id="closeHowToPlay"
-            class="close-how"
-            type="button"
-            aria-label="Close instructions">
-      ✖
-    </button>
+<button id="closeHowToPlay"
+class="close-how"
+type="button"
+aria-label="Close instructions">
+✖
+</button>
 
-    <h2 id="howTitle">🌈 How to Play</h2>
+<h2 id="howTitle">🌈 How to Play</h2>
 
-    <h3>🎮 Move Your Tiles</h3>
-    <p>
-      Use your arrow keys ⬆️⬇️⬅️➡️
-      to slide tiles around the board.
-    </p>
+<h3>🎮 Move Your Tiles</h3>
 
-    <h3>✨ Merge Matching Numbers</h3>
-    <p>
-      Combine matching tiles to create bigger numbers!
-    </p>
+<p>
+Use your arrow keys ⬆️⬇️⬅️➡️
+to slide tiles around the board.
+</p>
 
-    <div class="merge-example">
-      <span>2</span> + <span>2</span>
-      ➜ <span>4</span>
-    </div>
+<p>
+On mobile devices, swipe in the direction
+you want your tiles to move.
+</p>
 
-    <h3>🏆 Build Your Score</h3>
-    <p>
-      Keep merging tiles to increase your score
-      and beat your personal best!
-    </p>
+<h3>✨ Merge Matching Numbers</h3>
 
-    <h3>🌟 Reach 2048</h3>
-    <p>
-      Combine numbers strategically to reach
-      the legendary 2048 tile!
-    </p>
+<p>
+Combine matching tiles to create bigger numbers!
+</p>
 
-    <h3>💖 Helpful Tips</h3>
-    <p>
-      🌸 Keep your largest tile in a corner.<br>
-      🌸 Plan your moves carefully.<br>
-      🌸 Don't let the board fill up!
-    </p>
-
-    <button id="gotItBtn" class="got-it" type="button">
-      🎮 Got It! Let's Play!
-    </button>
-
-  </div>
+<div class="merge-example">
+<span>2</span> + <span>2</span>
+➜ <span>4</span>
 </div>
-  <!-- GAME -->
-  <main class="game">
 
-    <header class="top-bar">
+<h3>🏆 Build Your Score</h3>
 
-      <div>
-        <h1>UNRESTRICTED 2048</h1>
-        <p>by Cher. Studios</p>
-      </div>
+<p>
+Keep merging tiles to increase your score
+and beat your personal best!
+</p>
 
-      <div class="scores">
+<h3>🌟 Reach 2048</h3>
 
-        <div class="score-box">
-          <span>Score</span>
-          <strong id="score">0</strong>
-        </div>
+<p>
+Combine numbers strategically to reach
+the legendary 2048 tile!
+</p>
 
-        <div class="score-box">
-          <span>Best</span>
-          <strong id="best">0</strong>
-        </div>
+<h3>🐣 Grow Your Virtual Pet</h3>
 
-      </div>
+<p>
+Earn points by merging tiles to help
+your virtual pet grow!
+</p>
 
-    </header>
+<p>
+Feed, bathe, and play with your pet
+to keep it happy and healthy.
+</p>
 
-    <!-- GAME CONTROLS -->
-    <div class="actions">
+<h3>💖 Helpful Tips</h3>
 
-      <p>
-        Join the numbers and get to the
-        <strong>2048 tile!</strong>
-      </p>
+<p>
+🌸 Keep your largest tile in a corner.<br>
+🌸 Plan your moves carefully.<br>
+🌸 Don't let the board fill up!
+</p>
 
-      <button id="new-game" type="button">
-        New Game
-      </button>
-    <button id="save-game" type="button">
-     💾 Save Game
-     </button>
-    </div>
+<button id="gotItBtn"
+class="got-it"
+type="button">
+🎮 Got It! Let's Play!
+</button>
 
-    <!-- GAME LAYOUT -->
-    <div class="game-layout">
-
-      <!-- 2048 BOARD -->
-      <section class="board-column" aria-label="2048 puzzle">
-
-        <div
-          class="board"
-          id="board"
-          aria-label="2048 game board">
-        </div>
-
-        <p class="hint">
-          Use arrow keys or swipe to move
-        </p>
-
-        <!-- GAME OVER -->
-        <div class="overlay" id="overlay" hidden>
-
-          <div>
-            <h2 id="overlay-title">Game Over</h2>
-
-            <button id="try-again" type="button">
-              Try Again
-            </button>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- VIRTUAL PET -->
-      <section class="pet-panel" aria-labelledby="pet-name">
-
-        <h2 id="pet-name">Your Pet</h2>
-
-        <div
-          class="pet-avatar"
-          id="pet-avatar"
-          role="img"
-          aria-label="Baby pet">
-          🐣
-        </div>
-
-        <p class="pet-stage" id="pet-stage">
-          Baby
-        </p>
-
-        <p class="pet-xp">
-          <span id="pet-points">0</span>
-          lifetime points
-        </p>
-
-        <!-- PET GROWTH -->
-        <div class="growth">
-
-          <div
-            class="growth-track"
-            role="progressbar"
-            id="growth-progress"
-            aria-label="Growth progress"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0">
-
-            <div
-              class="growth-fill"
-              id="growth-fill">
-            </div>
-
-          </div>
-
-          <p id="growth-message">
-            Earn points to help your pet grow!
-          </p>
-
-        </div>
-
-        <!-- PET NEEDS -->
-        <div class="pet-needs" aria-label="Pet care">
-
-          <div class="need">
-            <label for="hunger-meter">Fullness</label>
-            <progress id="hunger-meter" max="100" value="70"></progress>
-          </div>
-
-          <div class="need">
-            <label for="clean-meter">Cleanliness</label>
-            <progress id="clean-meter" max="100" value="80"></progress>
-          </div>
-
-          <div class="need">
-            <label for="happy-meter">Happiness</label>
-            <progress id="happy-meter" max="100" value="70"></progress>
-          </div>
-
-        </div>
-
-        <!-- PET BUTTONS -->
-        <div class="pet-actions">
-
-          <button id="feed-pet" type="button">
-            🍎 Feed
-          </button>
-
-          <button id="bathe-pet" type="button">
-            🫧 Bathe
-          </button>
-
-          <button id="play-pet" type="button">
-            🎾 Play
-          </button>
-
-        </div>
-
-        <p
-          class="pet-message"
-          id="pet-message"
-          aria-live="polite">
-          Your pet is happy to meet you!
-        </p>
-
-      </section>
-
-    </div>
-
-  </main>
-
-  <!-- WEBSITE NAVIGATION -->
-  <nav class="website-links" aria-label="Website navigation">
-
-    <button id="howToPlayBtn" type="button">
-  🌈 How to Play
-</button> 
-
-    <a href="index.html">🎮 Play Game</a>
-
-    <a href="about.html">🌈 About</a>
-
-    <a href="contact.html">💌 Contact</a>
-
-    <a href="privacy.html">🔒 Privacy Policy</a>
-
-  </nav>
-
-  <!-- FOOTER -->
-  <footer>
-    © 2026 Cher. Studios · UNRESTRICTED 2048
-  </footer>
-
-
- <!-- HOW TO PLAY POPUP -->
-<div id="howToPlayModal" class="how-modal" hidden>
-
-  <div class="how-popup" role="dialog"
-       aria-modal="true"
-       aria-labelledby="howTitle">
-
-    <button id="closeHowToPlay"
-            class="close-how"
-            type="button"
-            aria-label="Close instructions">
-      ✖
-    </button>
-
-    <h2 id="howTitle">🌈 How to Play</h2>
-
-    <h3>🎮 Move Your Tiles</h3>
-    <p>
-      Use your arrow keys ⬆️⬇️⬅️➡️
-      to slide tiles around the board.
-    </p>
-
-    <h3>✨ Merge Matching Numbers</h3>
-    <p>
-      Combine matching tiles to create bigger numbers!
-    </p>
-
-    <div class="merge-example">
-      <span>2</span> + <span>2</span>
-      ➜ <span>4</span>
-    </div>
-
-    <h3>🏆 Build Your Score</h3>
-    <p>
-      Keep merging tiles to increase your score
-      and beat your personal best!
-    </p>
-
-    <h3>🌟 Reach 2048</h3>
-    <p>
-      Combine numbers strategically to reach
-      the legendary 2048 tile!
-    </p>
-
-    <h3>💖 Helpful Tips</h3>
-    <p>
-      🌸 Keep your largest tile in a corner.<br>
-      🌸 Plan your moves carefully.<br>
-      🌸 Don't let the board fill up!
-    </p>
-
-    <button id="gotItBtn" class="got-it" type="button">
-      🎮 Got It! Let's Play!
-    </button>
-
-  </div>
 </div>
-    
-<!-- LOAD GAME AFTER ALL HTML ELEMENTS -->
+
+</div>
+
+<!-- LOAD JAVASCRIPT LAST -->
 <script src="script.js"></script>
-   
+
 </body>
 </html>
 
