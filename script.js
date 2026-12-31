@@ -334,8 +334,7 @@ function startGame() {
   saveGame();
   render();
 }
-// Show instructions for every new game
-openHowToPlay();
+
 // NEW GAME BUTTON
 document.querySelector("#new-game")
   .addEventListener("click", startGame);
