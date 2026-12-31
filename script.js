@@ -62,7 +62,7 @@ function saveGame() {
 }
 
 // LOAD SAVED GAME
-function loadGame() {
+function () {
   try {
     const saved = JSON.parse(localStorage.getItem("2048-game"));
 
@@ -150,8 +150,113 @@ function renderPet() {
   }
 }
 
-// PET CARE
+// 🐣 PET CARE AND POINTS
 function care(message, changes) {
+
+  const oldPoints = pet.points;
+
+  Object.entries(changes).forEach(([need, amount]) => {
+    pet[need] = Math.min(100, pet[need] + amount);
+  });
+
+  const earned = Object.values(changes)
+    .reduce((total, amount) => total + amount, 0);
+
+  // Pet earns points only from care
+  pet.points += earned;
+
+  petMessage.textContent =
+    `${message} 💖 +${earned} pet points!`;
+
+  savePet();
+  renderPet();
+
+  checkPetGrowth(oldPoints);
+}
+
+// 🌈 CHECK PET GROWTH
+function checkPetGrowth(oldPoints) {
+
+  const oldStage = petStages.reduce(
+    (current, stage, index) =>
+      oldPoints >= stage.points ? index : current,
+    0
+  );
+
+  const newStage = petStages.reduce(
+    (current, stage, index) =>
+      pet.points >= stage.points ? index : current,
+    0
+  );
+
+  if (newStage <= oldStage) return;
+
+  for (let stage = oldStage + 1; stage <= newStage; stage++) {
+    petSurprise();
+  }
+}
+
+// 🌪️ PET SURPRISE SYSTEM
+function petSurprise() {
+
+  const chance = Math.random();
+
+  // 1% TORNADO RESET
+  if (chance < 0.01) {
+
+    grid = createEmptyGrid();
+
+    // Reset GAME score only
+    score = 0;
+
+    addRandomTile();
+    addRandomTile();
+
+    overlay.hidden = true;
+
+    saveGame();
+    render();
+
+    petMessage.textContent =
+      "🌪️ TORNADO! Game reset! Your pet points are safe! 💖";
+
+    return;
+  }
+
+  // 99% BONUS TILE REWARD
+  const reward = Math.random() < 0.5
+    ? [32]
+    : [8, 8];
+
+  let added = 0;
+
+  reward.forEach(value => {
+
+    const empty = [];
+
+    grid.forEach((row, y) => {
+      row.forEach((tile, x) => {
+        if (tile === 0) {
+          empty.push({ x, y });
+        }
+      });
+    });
+
+    if (!empty.length) return;
+
+    const position =
+      empty[Math.floor(Math.random() * empty.length)];
+
+    grid[position.y][position.x] = value;
+    added++;
+  });
+
+  saveGame();
+  render();
+
+  petMessage.textContent =
+    `🎁 PET SURPRISE! ${added} bonus tile(s) added!`;
+}
   Object.entries(changes).forEach(([need, amount]) => {
     pet[need] = Math.min(100, pet[need] + amount);
   });
@@ -270,16 +375,31 @@ function move(direction) {
     }
   }
 
-  if (previous !== JSON.stringify(grid)) {
-    score += gained;
-    pet.points += gained;
+if (previous !== JSON.stringify(grid)) {
 
+    score += gained;
+
+    if (score > best) {
+      best = score;
+    }
+
+    addRandomTile();
+    saveGame();
+    renderSliding(direction);
+
+} else {
+
+    // 💔 Blocked move penalty
     pet.fullness = Math.max(0, pet.fullness - 2);
-    pet.cleanliness = Math.max(0, pet.cleanliness - 1);
+    pet.cleanliness = Math.max(0, pet.cleanliness - 2);
     pet.happiness = Math.max(0, pet.happiness - 2);
 
-    savePet();
+    petMessage.textContent =
+      "💔 Blocked move! -2 to all pet needs.";
 
+    savePet();
+    renderPet();
+}
     if (score > best) {
       best = score;
     }
@@ -425,8 +545,7 @@ function startGame() {
   openHowToPlay();
 }
 
-// LOAD SAVED GAME
-function loadGame() {
+
   try {
     const saved = JSON.parse(
       localStorage.getItem("2048-game")
