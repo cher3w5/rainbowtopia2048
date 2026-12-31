@@ -543,4 +543,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("closeHowToPlay")?.focus();
   }
-});
