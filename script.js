@@ -478,3 +478,59 @@ window.addEventListener("pagehide", () => {
 if (gameRestored) {
   console.log("💾 UNRESTRICTED 2048: Saved game restored!");
 }
+
+// HOW TO PLAY POPUP
+
+const howToPlayBtn = document.getElementById("howToPlayBtn");
+const howModal = document.getElementById("howToPlayModal");
+const closeHow = document.getElementById("closeHowToPlay");
+const gotItBtn = document.getElementById("gotItBtn");
+
+let previousFocus = null;
+
+function openHowToPlay() {
+  previousFocus = document.activeElement;
+  howModal.hidden = false;
+  closeHow.focus();
+}
+
+function closeHowToPlay() {
+  howModal.hidden = true;
+  if (previousFocus) previousFocus.focus();
+}
+
+howToPlayBtn.addEventListener("click", openHowToPlay);
+
+closeHow.addEventListener("click", closeHowToPlay);
+
+gotItBtn.addEventListener("click", closeHowToPlay);
+
+// Close when clicking outside popup
+howModal.addEventListener("click", function(event) {
+  if (event.target === howModal) {
+    closeHowToPlay();
+  }
+});
+
+// Close using Escape key
+document.addEventListener("keydown", function(event) {
+  if (howModal.hidden) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeHowToPlay();
+  }
+
+  if (event.key === "Tab") {
+    const focusable = [closeHow, gotItBtn];
+    const current = focusable.indexOf(document.activeElement);
+
+    if (event.shiftKey && current <= 0) {
+      event.preventDefault();
+      gotItBtn.focus();
+    } else if (!event.shiftKey && current >= focusable.length - 1) {
+      event.preventDefault();
+      closeHow.focus();
+    }
+  }
+});
