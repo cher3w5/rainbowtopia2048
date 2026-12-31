@@ -233,6 +233,11 @@ function collapseLine(line) {
 
 // MOVE TILES
 function move(direction) {
+
+  // Don't move tiles while tutorial is open
+  if (howModal && !howModal.hidden) {
+    return;
+  }
   const previous = JSON.stringify(grid);
   let gained = 0;
 
@@ -321,165 +326,7 @@ function showOverlay(title) {
   overlay.hidden = false;
 }
 
-// START NEW GAME
-function startGame() {
-  grid = createEmptyGrid();
-  score = 0;
-
-  overlay.hidden = true;
-
-  addRandomTile();
-  addRandomTile();
-
-  saveGame();
-  render();
-}
-
-// NEW GAME BUTTON
-document.querySelector("#new-game")
-  .addEventListener("click", startGame);
-
-document.querySelector("#try-again")
-  .addEventListener("click", startGame);
-
-// PET BUTTONS
-document.querySelector("#feed-pet")
-  .addEventListener("click", () => {
-    care("Yum! Your pet enjoyed a tasty snack.", {
-      fullness: 35
-    });
-  });
-
-document.querySelector("#bathe-pet")
-  .addEventListener("click", () => {
-    care("So fresh and clean!", {
-      cleanliness: 40
-    });
-  });
-
-document.querySelector("#play-pet")
-  .addEventListener("click", () => {
-    care("Your pet had a great time playing!", {
-      happiness: 35
-    });
-  });
-
-// KEYBOARD CONTROLS
-window.addEventListener("keydown", event => {
-  const directions = {
-    ArrowLeft: "left",
-    ArrowRight: "right",
-    ArrowUp: "up",
-    ArrowDown: "down"
-  };
-
-  if (directions[event.key]) {
-    event.preventDefault();
-    move(directions[event.key]);
-  }
-});
-
-// MOBILE TOUCH CONTROLS
-let touchStart = null;
-
-board.addEventListener("touchstart", event => {
-  const touch = event.changedTouches[0];
-
-  touchStart = {
-    x: touch.clientX,
-    y: touch.clientY
-  };
-}, { passive: true });
-
-board.addEventListener("touchend", event => {
-  if (!touchStart) return;
-
-  const touch = event.changedTouches[0];
-
-  const dx = touch.clientX - touchStart.x;
-  const dy = touch.clientY - touchStart.y;
-
-  touchStart = null;
-
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
-
-  if (Math.abs(dx) > Math.abs(dy)) {
-    move(dx > 0 ? "right" : "left");
-  } else {
-    move(dy > 0 ? "down" : "up");
-  }
-});
-
-// SLIDING ANIMATION
-function renderSliding(direction) {
-  const oldTiles = Array.from(
-    board.querySelectorAll(".tile[data-value]")
-  ).map(tile => ({
-    value: tile.dataset.value,
-    rect: tile.getBoundingClientRect(),
-    used: false
-  }));
-
-  render();
-
-  board.querySelectorAll(".tile[data-value]")
-    .forEach(tile => {
-      const match = oldTiles.find(old =>
-        !old.used && old.value === tile.dataset.value
-      );
-
-      if (!match) return;
-
-      match.used = true;
-
-      const rect = tile.getBoundingClientRect();
-      const dx = match.rect.left - rect.left;
-      const dy = match.rect.top - rect.top;
-
-      if (dx === 0 && dy === 0) return;
-
-      tile.animate([
-        { transform: `translate(${dx}px, ${dy}px)` },
-        { transform: "translate(0, 0)" }
-      ], {
-        duration: 140,
-        easing: "ease-out"
-      });
-    });
-}
-// MANUAL SAVE BUTTON
-document.querySelector("#save-game")?.addEventListener("click", () => {
-  saveGame();
-  alert("💾 Game saved!");
-});
-// 🌈 UNRESTRICTED 2048 - AUTOMATIC LOCAL SAVE
-
-// Restore saved progress when the game starts
-const gameRestored = loadGame();
-
-// Save progress automatically every 5 seconds
-setInterval(() => {
-  saveGame();
-}, 5000);
-
-// Save when player switches tabs
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") {
-    saveGame();
-  }
-});
-
-// Save when player closes or leaves the page
-window.addEventListener("pagehide", () => {
-  saveGame();
-});
-
-// Save after a game session is restored
-if (gameRestored) {
-  console.log("💾 UNRESTRICTED 2048: Saved game restored!");
-}
-
-// HOW TO PLAY POPUP
+// 🌈 HOW TO PLAY POPUP
 
 const howToPlayBtn = document.getElementById("howToPlayBtn");
 const howModal = document.getElementById("howToPlayModal");
@@ -488,33 +335,46 @@ const gotItBtn = document.getElementById("gotItBtn");
 
 let previousFocus = null;
 
+// OPEN POPUP
 function openHowToPlay() {
+  if (!howModal) return;
+
   previousFocus = document.activeElement;
   howModal.hidden = false;
-  closeHow.focus();
+
+  closeHow?.focus();
 }
 
+// CLOSE POPUP
 function closeHowToPlay() {
+  if (!howModal) return;
+
   howModal.hidden = true;
-  if (previousFocus) previousFocus.focus();
+
+  if (previousFocus?.isConnected) {
+    previousFocus.focus();
+  }
 }
 
-howToPlayBtn.addEventListener("click", openHowToPlay);
+// HOW TO PLAY BUTTON
+howToPlayBtn?.addEventListener("click", openHowToPlay);
 
-closeHow.addEventListener("click", closeHowToPlay);
+// CLOSE X
+closeHow?.addEventListener("click", closeHowToPlay);
 
-gotItBtn.addEventListener("click", closeHowToPlay);
+// GOT IT BUTTON
+gotItBtn?.addEventListener("click", closeHowToPlay);
 
-// Close when clicking outside popup
-howModal.addEventListener("click", function(event) {
+// CLICK OUTSIDE TO CLOSE
+howModal?.addEventListener("click", function(event) {
   if (event.target === howModal) {
     closeHowToPlay();
   }
 });
 
-// Close using Escape key
+// ESCAPE KEY AND TAB NAVIGATION
 document.addEventListener("keydown", function(event) {
-  if (howModal.hidden) return;
+  if (!howModal || howModal.hidden) return;
 
   if (event.key === "Escape") {
     event.preventDefault();
@@ -522,24 +382,25 @@ document.addEventListener("keydown", function(event) {
   }
 
   if (event.key === "Tab") {
-    const focusable = [closeHow, gotItBtn];
+    const focusable = [closeHow, gotItBtn].filter(Boolean);
+
+    if (!focusable.length) return;
+
     const current = focusable.indexOf(document.activeElement);
 
     if (event.shiftKey && current <= 0) {
       event.preventDefault();
-      gotItBtn.focus();
+      focusable[focusable.length - 1].focus();
     } else if (!event.shiftKey && current >= focusable.length - 1) {
       event.preventDefault();
-      closeHow.focus();
-
-      
-// 🌈 SHOW HOW TO PLAY WHEN PAGE LOADS
-
-document.addEventListener("DOMContentLoaded", function () {
-  const modal = document.getElementById("howToPlayModal");
-
-  if (modal) {
-    modal.hidden = false;
-
-    document.getElementById("closeHowToPlay")?.focus();
+      focusable[0].focus();
+    }
   }
+});
+
+// 🌈 SHOW POPUP WHEN PAGE LOADS
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", openHowToPlay);
+} else {
+  openHowToPlay();
+}
