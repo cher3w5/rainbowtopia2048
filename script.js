@@ -532,31 +532,15 @@ document.addEventListener("keydown", function(event) {
       event.preventDefault();
       closeHow.focus();
 
-      // 🌈 SHOW HOW TO PLAY ON FIRST VISIT
+      
+// 🌈 SHOW HOW TO PLAY WHEN PAGE LOADS
 
 document.addEventListener("DOMContentLoaded", function () {
+  const modal = document.getElementById("howToPlayModal");
 
-  const howModal = document.getElementById("howToPlayModal");
-  const closeButton = document.getElementById("closeHowToPlay");
+  if (modal) {
+    modal.hidden = false;
 
-  // Check if player has already seen instructions
-  const hasSeenInstructions = localStorage.getItem("unrestricted2048TutorialSeen");
-
-  if (!hasSeenInstructions && howModal) {
-
-    // Show instructions automatically
-    howModal.hidden = false;
-
-    // Remember that instructions were shown
-    localStorage.setItem("unrestricted2048TutorialSeen", "true");
-
-    // Focus the close button
-    if (closeButton) {
-      closeButton.focus();
-    }
-  }
-
-});
-    }
+    document.getElementById("closeHowToPlay")?.focus();
   }
 });
