@@ -287,6 +287,68 @@
 
   <!-- EXISTING GAME JAVASCRIPT -->
   <script src="script.js"></script>
+<!-- HOW TO PLAY BUTTON -->
+<button id="howToPlayBtn" type="button">
+  🌈 How to Play
+</button>
 
+<!-- HOW TO PLAY POPUP -->
+<div id="howToPlayModal" class="how-modal" hidden>
+
+  <div class="how-popup" role="dialog"
+       aria-modal="true"
+       aria-labelledby="howTitle">
+
+    <button id="closeHowToPlay"
+            class="close-how"
+            type="button"
+            aria-label="Close instructions">
+      ✖
+    </button>
+
+    <h2 id="howTitle">🌈 How to Play</h2>
+
+    <h3>🎮 Move Your Tiles</h3>
+    <p>
+      Use your arrow keys ⬆️⬇️⬅️➡️
+      to slide tiles around the board.
+    </p>
+
+    <h3>✨ Merge Matching Numbers</h3>
+    <p>
+      Combine matching tiles to create bigger numbers!
+    </p>
+
+    <div class="merge-example">
+      <span>2</span> + <span>2</span>
+      ➜ <span>4</span>
+    </div>
+
+    <h3>🏆 Build Your Score</h3>
+    <p>
+      Keep merging tiles to increase your score
+      and beat your personal best!
+    </p>
+
+    <h3>🌟 Reach 2048</h3>
+    <p>
+      Combine numbers strategically to reach
+      the legendary 2048 tile!
+    </p>
+
+    <h3>💖 Helpful Tips</h3>
+    <p>
+      🌸 Keep your largest tile in a corner.<br>
+      🌸 Plan your moves carefully.<br>
+      🌸 Don't let the board fill up!
+    </p>
+
+    <button id="gotItBtn" class="got-it" type="button">
+      🎮 Got It! Let's Play!
+    </button>
+
+  </div>
+</div>
+    
 </body>
 </html>
